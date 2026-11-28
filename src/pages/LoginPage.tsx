@@ -125,8 +125,8 @@ export const LoginPage: React.FC = () => {
               <span className="font-heading font-bold text-lg tracking-tight block text-[#0B1723] leading-tight">
                 Qwash Laundry
               </span>
-              <span className="font-mono text-[#526474] text-xs tracking-wider uppercase font-medium">
-                Operational POS Portal
+              <span className="text-[#526474] text-xs font-medium">
+                Operational POS portal
               </span>
             </div>
           </div>
@@ -147,11 +147,11 @@ export const LoginPage: React.FC = () => {
               <div className="flex items-center justify-between pb-3 border-b border-[#0B1723]/[0.08] text-xs">
                 <div className="flex items-center gap-2.5">
                   <span className="size-2 rounded-full bg-[#166534]" />
-                  <span className="font-mono text-[#0B1723] text-xs font-semibold">
-                    SYSTEM_STATUS: READY
+                  <span className="text-[#0B1723] text-xs font-semibold">
+                    System status: Ready
                   </span>
                 </div>
-                <span className="px-2 py-0.5 rounded-md bg-white/80 text-[#2E3E4E] border border-[#DCE5E9] text-xs font-mono font-semibold">
+                <span className="px-2 py-0.5 rounded-md bg-white/80 text-[#2E3E4E] border border-[#DCE5E9] text-xs font-semibold">
                   Turso libSQL
                 </span>
               </div>
@@ -159,15 +159,15 @@ export const LoginPage: React.FC = () => {
               <div className="grid grid-cols-3 gap-3">
                 <div className="p-3 rounded-xl bg-white/55 border border-white/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] space-y-1">
                   <span className="text-xs text-[#526474] block">Antrean</span>
-                  <span className="text-sm font-bold text-[#0B1723] font-mono block">Real-time</span>
+                  <span className="text-sm font-bold text-[#0B1723] block">Real-time</span>
                 </div>
                 <div className="p-3 rounded-xl bg-white/55 border border-white/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] space-y-1">
                   <span className="text-xs text-[#526474] block">Kalkulasi</span>
-                  <span className="text-sm font-bold text-[#0B1723] font-mono block">Server-side</span>
+                  <span className="text-sm font-bold text-[#0B1723] block">Server-side</span>
                 </div>
                 <div className="p-3 rounded-xl bg-white/55 border border-white/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] space-y-1">
                   <span className="text-xs text-[#526474] block">Keamanan</span>
-                  <span className="text-sm font-bold text-[#0B1723] font-mono block">Stateless JWT</span>
+                  <span className="text-sm font-bold text-[#0B1723] block">Stateless JWT</span>
                 </div>
               </div>
 
@@ -179,7 +179,7 @@ export const LoginPage: React.FC = () => {
           </div>
 
           {/* Bottom Academic Credits */}
-          <div className="pt-4 border-t border-[#0B1723]/[0.08] flex justify-between items-center text-xs text-[#526474] font-mono font-medium">
+          <div className="pt-4 border-t border-[#0B1723]/[0.08] flex justify-between items-center text-xs text-[#526474] font-medium">
             <span>Tugas Besar Sistem Basis Data 1</span>
             <span>Kelas 3IA01</span>
           </div>
@@ -204,7 +204,7 @@ export const LoginPage: React.FC = () => {
                 <span>Beranda Publik</span>
               </Button>
 
-              <span className="text-xs font-mono font-semibold px-2 py-0.5 rounded-sm bg-[#F1F5F6] text-[#2E3E4E] border border-[#E1E8EB]">
+              <span className="text-xs font-semibold px-2 py-0.5 rounded-sm bg-[#F1F5F6] text-[#2E3E4E] border border-[#E1E8EB]">
                 Qwash v2.3
               </span>
             </div>
@@ -340,7 +340,7 @@ export const LoginPage: React.FC = () => {
                     {loading ? (
                       <>
                         <Loader2 className="mr-2 size-4 animate-spin" aria-hidden="true" />
-                        Memverifikasi Sesi...
+                        Memverifikasi Sesi…
                       </>
                     ) : (
                       'Masuk ke Sistem'

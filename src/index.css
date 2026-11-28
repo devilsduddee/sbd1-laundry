@@ -1,8 +1,16 @@
+/* Hallmark · v2.0.0 · genre: modern-minimal · built: custom · redesign: restyle · theme: Glassy UI + @firecms/neat */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
+  /* Color Tokens (Glassy UI + Neat & Swiss Precision) */
+  --surface-paper: #f8fbfc;
+  --ink-print: #0b1723;
+  --border-fallback: #cbd5d9;
+  --azure-cta: #006eb3;
+  --danger-cta: #dc2626;
+
   /* Emil Kowalski & Glassy UI Easing Tokens */
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
@@ -273,14 +281,14 @@
   .glass-float,
   .glass-btn-soft,
   .glass-btn-tonal {
-    background: #ffffff !important;
-    border-color: #cbd5d9 !important;
+    background: var(--surface-paper) !important;
+    border-color: var(--border-fallback) !important;
   }
   .glass-btn-primary {
-    background: #006eb3 !important;
+    background: var(--azure-cta) !important;
   }
   .glass-btn-destructive {
-    background: #dc2626 !important;
+    background: var(--danger-cta) !important;
   }
   .glass-card::before,
   .glass-card::after {
@@ -304,9 +312,9 @@
 @media print {
   body,
   .ambient-workspace {
-    background: #ffffff !important;
+    background: var(--surface-paper) !important;
     background-image: none !important;
-    color: #000000 !important;
+    color: var(--ink-print) !important;
   }
   .glass-card,
   .glass-float,
@@ -317,10 +325,10 @@
   [class*="backdrop-blur"] {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
-    background: #ffffff !important;
+    background: var(--surface-paper) !important;
     background-image: none !important;
     box-shadow: none !important;
-    border-color: #cbd5d9 !important;
+    border-color: var(--border-fallback) !important;
   }
   .glass-card::before,
   .glass-card::after {
