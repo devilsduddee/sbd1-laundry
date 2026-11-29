@@ -19,7 +19,7 @@ import { OrderStepper } from '@/components/laundry/OrderStepper';
 import { PrintTicketView } from '@/components/laundry/PrintTicketView';
 import { useAuth } from '@/hooks/useAuth';
 import { api } from '@/lib/api';
-import { formatRupiah } from '@/lib/format';
+import { formatRupiah, formatDateTime } from '@/lib/format';
 import type { PesananDetailResponse, StsPsn, MetByr } from '@shared/schemas';
 
 export const OrderDetailPage: React.FC = () => {
@@ -257,7 +257,8 @@ export const OrderDetailPage: React.FC = () => {
             <div className="p-3 bg-[#ECFDF5] border border-[#A7E8C9] rounded-md flex items-center gap-2.5 text-xs text-[#166534]">
               <CheckCircle2 className="size-4 shrink-0 text-[#166534]" aria-hidden="true" />
               <span>
-                Pesanan ini telah selesai dan diserahkan kepada pelanggan. Seluruh transaksi tertutup dengan aman.
+                Pesanan ini telah selesai dan diserahkan kepada pelanggan
+                {psn.tgl_kmbl ? ` pada ${formatDateTime(psn.tgl_kmbl)}` : ''}. Seluruh transaksi tertutup dengan aman.
               </span>
             </div>
           )}

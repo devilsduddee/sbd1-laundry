@@ -91,6 +91,14 @@ export const PrintTicketView: React.FC<PrintTicketViewProps> = ({ data }) => {
                 {formatDateTime(psn.est_sls)}
               </p>
             </div>
+            {psn.tgl_kmbl && (
+              <div className="mt-2">
+                <span className="text-[#475569] font-medium">Tanggal Kembali:</span>
+                <p className="font-mono font-semibold text-[#166534] tabular-nums">
+                  {formatDateTime(psn.tgl_kmbl)}
+                </p>
+              </div>
+            )}
             <div className="mt-1.5 text-[#475569]">
               Kasir Pencatat: <span className="font-medium text-[#1E293B]">{ptgs.nm_ptgs}</span>
             </div>

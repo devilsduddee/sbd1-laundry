@@ -10,6 +10,7 @@ export interface PublicTrackingData {
   nm_plgn: string;
   tgl_msk: string;
   est_sls: string;
+  tgl_kmbl?: string | null;
   tot_hrg: number;
   sts_psn: StsPsn;
   sts_byr: StsByr | 'Belum Lunas';
@@ -85,10 +86,12 @@ export const PublicTrackingCard: React.FC<{ data: PublicTrackingData }> = ({ dat
             <span className="font-semibold text-[#1E293B] text-xs">{data.nm_plgn}</span>
           </div>
           <div>
-            <span className="text-[#475569] block text-xs">Estimasi Selesai</span>
+            <span className="text-[#475569] block text-xs">
+              {data.tgl_kmbl ? 'Tanggal Kembali' : 'Estimasi Selesai'}
+            </span>
             <span className="font-mono font-semibold text-[#1E293B] text-xs flex items-center gap-1 tabular-nums">
               <Clock className="size-3.5 text-[#0284C7] shrink-0" aria-hidden="true" />
-              {formatDateTime(data.est_sls)}
+              {formatDateTime(data.tgl_kmbl ?? data.est_sls)}
             </span>
           </div>
         </div>

@@ -281,7 +281,12 @@ export const OrdersPage: React.FC = () => {
                       <p className="font-mono text-xs text-[#475569] tabular-nums">{o.no_hp}</p>
                     </TableCell>
                     <TableCell className="font-mono text-xs text-[#334155] tabular-nums py-3 px-4 whitespace-nowrap">
-                      {formatDateTime(o.tgl_msk)}
+                      <span>{formatDateTime(o.tgl_msk)}</span>
+                      {o.tgl_kmbl && (
+                        <p className="text-[11px] text-[#166534] mt-0.5">
+                          Kembali: {formatDateTime(o.tgl_kmbl)}
+                        </p>
+                      )}
                     </TableCell>
                     <TableCell className="font-mono text-xs font-bold text-[#1E293B] text-right tabular-nums py-3 px-4 whitespace-nowrap">
                       {formatRupiah(o.tot_hrg)}

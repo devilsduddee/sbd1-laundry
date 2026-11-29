@@ -121,6 +121,7 @@ pesananRoute.get('/lacak/:id', trackingRateLimitMiddleware, async (c) => {
     nm_plgn: maskedName,
     tgl_msk: p.tgl_msk,
     est_sls: p.est_sls,
+    tgl_kmbl: p.tgl_kmbl ?? null,
     tot_hrg: Number(p.tot_hrg),
     sts_psn: p.sts_psn,
     sts_byr: bayar.length > 0 ? bayar[0].sts_byr : 'Belum Lunas',
