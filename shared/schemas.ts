@@ -52,11 +52,13 @@ export interface Pesanan {
   id_ptgs: string;
   tgl_msk: string;
   est_sls: string;
+  tgl_kmbl?: string | null;
   tot_hrg: number;
   sts_psn: StsPsn;
 }
 
 export interface DetailPesanan {
+  id_dtl?: string;
   id_psn: string;
   id_lyn: string;
   brt_kg: number;

@@ -45,6 +45,7 @@ pesananRoute.get('/', authMiddleware, async (c) => {
       id_ptgs: PSN.id_ptgs,
       tgl_msk: PSN.tgl_msk,
       est_sls: PSN.est_sls,
+      tgl_kmbl: PSN.tgl_kmbl,
       tot_hrg: PSN.tot_hrg,
       sts_psn: PSN.sts_psn,
       nm_plgn: PLGN.nm_plgn,
@@ -79,6 +80,7 @@ pesananRoute.get('/lacak/:id', trackingRateLimitMiddleware, async (c) => {
       id_psn: PSN.id_psn,
       tgl_msk: PSN.tgl_msk,
       est_sls: PSN.est_sls,
+      tgl_kmbl: PSN.tgl_kmbl,
       tot_hrg: PSN.tot_hrg,
       sts_psn: PSN.sts_psn,
       nm_plgn: PLGN.nm_plgn,
@@ -145,6 +147,7 @@ pesananRoute.get('/:id', authMiddleware, async (c) => {
       id_ptgs: PSN.id_ptgs,
       tgl_msk: PSN.tgl_msk,
       est_sls: PSN.est_sls,
+      tgl_kmbl: PSN.tgl_kmbl,
       tot_hrg: PSN.tot_hrg,
       sts_psn: PSN.sts_psn,
       nm_plgn: PLGN.nm_plgn,
@@ -169,6 +172,7 @@ pesananRoute.get('/:id', authMiddleware, async (c) => {
   // Ambil detail item DTL_PSN + LYN
   const itemsRows = await db
     .select({
+      id_dtl: DTL_PSN.id_dtl,
       id_psn: DTL_PSN.id_psn,
       id_lyn: DTL_PSN.id_lyn,
       brt_kg: DTL_PSN.brt_kg,
@@ -205,6 +209,7 @@ pesananRoute.get('/:id', authMiddleware, async (c) => {
       id_ptgs: pRow.id_ptgs,
       tgl_msk: pRow.tgl_msk,
       est_sls: pRow.est_sls,
+      tgl_kmbl: pRow.tgl_kmbl ?? null,
       tot_hrg: Number(pRow.tot_hrg),
       sts_psn: pRow.sts_psn as StsPsn,
     },
@@ -221,6 +226,7 @@ pesananRoute.get('/:id', authMiddleware, async (c) => {
       level: pRow.level as any,
     },
     items: itemsRows.map((r) => ({
+      id_dtl: r.id_dtl,
       id_psn: r.id_psn,
       id_lyn: r.id_lyn,
       brt_kg: Number(r.brt_kg),
