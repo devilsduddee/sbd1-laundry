@@ -111,7 +111,7 @@ export const CreateOrderPage: React.FC = () => {
           return;
         }
         payload.bayar_langsung = {
-          met_byr: metByr,
+          mtd_byr: metByr,
           jml_byr: Number(jmlByr),
         };
       }

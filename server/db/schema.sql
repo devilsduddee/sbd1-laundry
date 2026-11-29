@@ -33,13 +33,14 @@ CREATE TABLE IF NOT EXISTS LYN (
 
 -- 4. PSN (Pesanan)
 CREATE TABLE IF NOT EXISTS PSN (
-    id_psn  TEXT PRIMARY KEY,
-    id_plgn TEXT NOT NULL,
-    id_ptgs TEXT NOT NULL,
-    tgl_msk TEXT NOT NULL, -- ISO 8601 (contoh: 2026-11-20T10:30:00+07:00)
-    est_sls TEXT NOT NULL, -- ISO 8601
-    tot_hrg INTEGER NOT NULL CHECK (tot_hrg >= 0),
-    sts_psn TEXT NOT NULL CHECK (
+    id_psn   TEXT PRIMARY KEY,
+    id_plgn  TEXT NOT NULL,
+    id_ptgs  TEXT NOT NULL,
+    tgl_msk  TEXT NOT NULL, -- ISO 8601 (contoh: 2026-11-20T10:30:00+07:00)
+    est_sls  TEXT NOT NULL, -- ISO 8601
+    tgl_kmbl TEXT,          -- ISO 8601 (diisi saat Prosedur 6 pengambilan cucian)
+    tot_hrg  INTEGER NOT NULL CHECK (tot_hrg >= 0),
+    sts_psn  TEXT NOT NULL CHECK (
         sts_psn IN ('Antrean', 'Sedang Dicuci', 'Sedang Disetrika', 'Siap Diambil', 'Sudah Diambil')
     ),
     FOREIGN KEY (id_plgn) REFERENCES PLGN(id_plgn) ON DELETE RESTRICT,
@@ -48,11 +49,11 @@ CREATE TABLE IF NOT EXISTS PSN (
 
 -- 5. DTL_PSN (Detail_Pesanan)
 CREATE TABLE IF NOT EXISTS DTL_PSN (
+    id_dtl    TEXT PRIMARY KEY,
     id_psn    TEXT NOT NULL,
     id_lyn    TEXT NOT NULL,
     brt_kg    REAL NOT NULL CHECK (brt_kg > 0),
     hrg_trans INTEGER NOT NULL CHECK (hrg_trans > 0),
-    PRIMARY KEY (id_psn, id_lyn),
     FOREIGN KEY (id_psn) REFERENCES PSN(id_psn) ON DELETE CASCADE,
     FOREIGN KEY (id_lyn) REFERENCES LYN(id_lyn) ON DELETE RESTRICT
 );
@@ -63,7 +64,7 @@ CREATE TABLE IF NOT EXISTS BYR (
     id_psn  TEXT NOT NULL,
     id_ptgs TEXT NOT NULL,
     tgl_byr TEXT NOT NULL, -- ISO 8601
-    met_byr TEXT NOT NULL CHECK (met_byr IN ('Tunai', 'Transfer')),
+    mtd_byr TEXT NOT NULL CHECK (mtd_byr IN ('Tunai', 'Transfer')),
     jml_byr INTEGER NOT NULL CHECK (jml_byr > 0),
     sts_byr TEXT NOT NULL CHECK (sts_byr IN ('Lunas')),
     FOREIGN KEY (id_psn) REFERENCES PSN(id_psn) ON DELETE RESTRICT,

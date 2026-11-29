@@ -16,7 +16,7 @@ bayarRoute.post(
   zValidator('json', createBayarSchema),
   async (c) => {
     const user = c.get('user');
-    const { id_psn, met_byr, jml_byr } = c.req.valid('json');
+    const { id_psn, mtd_byr, jml_byr } = c.req.valid('json');
 
     // 1. Ambil data pesanan
     const psnRes = await db
@@ -63,7 +63,7 @@ bayarRoute.post(
       id_psn,
       id_ptgs: user.id_ptgs,
       tgl_byr,
-      met_byr,
+      mtd_byr,
       jml_byr,
       sts_byr: 'Lunas',
     });
@@ -73,7 +73,7 @@ bayarRoute.post(
       id_psn,
       id_ptgs: user.id_ptgs,
       tgl_byr,
-      met_byr,
+      mtd_byr,
       jml_byr,
       sts_byr: 'Lunas',
       nm_ptgs: user.nm_ptgs,

@@ -51,7 +51,7 @@ pesananRoute.get('/', authMiddleware, async (c) => {
       no_hp: PLGN.no_hp,
       nm_ptgs: PTGS.nm_ptgs,
       sts_byr: sql<string>`COALESCE(${BYR.sts_byr}, 'Belum Lunas')`,
-      met_byr: BYR.met_byr,
+      mtd_byr: BYR.mtd_byr,
       tgl_byr: BYR.tgl_byr,
     })
     .from(PSN)
@@ -104,7 +104,7 @@ pesananRoute.get('/lacak/:id', trackingRateLimitMiddleware, async (c) => {
     .where(eq(DTL_PSN.id_psn, id_psn));
 
   const bayar = await db
-    .select({ sts_byr: BYR.sts_byr, met_byr: BYR.met_byr })
+    .select({ sts_byr: BYR.sts_byr, mtd_byr: BYR.mtd_byr })
     .from(BYR)
     .where(eq(BYR.id_psn, id_psn))
     .limit(1);
@@ -188,7 +188,7 @@ pesananRoute.get('/:id', authMiddleware, async (c) => {
       id_psn: BYR.id_psn,
       id_ptgs: BYR.id_ptgs,
       tgl_byr: BYR.tgl_byr,
-      met_byr: BYR.met_byr,
+      mtd_byr: BYR.mtd_byr,
       jml_byr: BYR.jml_byr,
       sts_byr: BYR.sts_byr,
       nm_ptgs: PTGS.nm_ptgs,
@@ -235,7 +235,7 @@ pesananRoute.get('/:id', authMiddleware, async (c) => {
             id_psn: bayarRows[0].id_psn,
             id_ptgs: bayarRows[0].id_ptgs,
             tgl_byr: bayarRows[0].tgl_byr,
-            met_byr: bayarRows[0].met_byr as any,
+            mtd_byr: bayarRows[0].mtd_byr as any,
             jml_byr: Number(bayarRows[0].jml_byr),
             sts_byr: bayarRows[0].sts_byr as any,
             nm_ptgs: bayarRows[0].nm_ptgs,
@@ -335,6 +335,7 @@ pesananRoute.post(
     for (const it of finalItems) {
       batchStmts.push(
         db.insert(DTL_PSN).values({
+          id_dtl: `DTL-${crypto.randomUUID().slice(0, 8).toUpperCase()}`,
           id_psn,
           id_lyn: it.id_lyn,
           brt_kg: it.brt_kg,
@@ -358,7 +359,7 @@ pesananRoute.post(
           id_psn,
           id_ptgs: user.id_ptgs,
           tgl_byr: tgl_msk,
-          met_byr: bayar_langsung.met_byr,
+          mtd_byr: bayar_langsung.mtd_byr,
           jml_byr: bayar_langsung.jml_byr,
           sts_byr: 'Lunas',
         })
@@ -462,8 +463,12 @@ pesananRoute.patch(
       );
     }
 
-    await db.update(PSN).set({ sts_psn: 'Sudah Diambil' }).where(eq(PSN.id_psn, id_psn));
+    const tgl_kmbl = new Date().toISOString();
+    await db
+      .update(PSN)
+      .set({ sts_psn: 'Sudah Diambil', tgl_kmbl })
+      .where(eq(PSN.id_psn, id_psn));
 
-    return c.json({ ok: true, id_psn, sts_psn: 'Sudah Diambil' });
+    return c.json({ ok: true, id_psn, sts_psn: 'Sudah Diambil', tgl_kmbl });
   }
 );

@@ -44,7 +44,7 @@ laporanRoute.get(
         no_hp: PLGN.no_hp,
         nm_ptgs: PTGS.nm_ptgs,
         sts_byr: sql<string>`COALESCE(${BYR.sts_byr}, 'Belum Lunas')`,
-        met_byr: BYR.met_byr,
+        mtd_byr: BYR.mtd_byr,
         tgl_byr: BYR.tgl_byr,
         jml_byr: BYR.jml_byr,
       })

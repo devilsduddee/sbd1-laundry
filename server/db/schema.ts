@@ -1,4 +1,4 @@
-import { sqliteTable, text, integer, real, primaryKey, index } from 'drizzle-orm/sqlite-core';
+import { sqliteTable, text, integer, real, index } from 'drizzle-orm/sqlite-core';
 import { relations } from 'drizzle-orm';
 
 // 1. PLGN (Pelanggan)
@@ -45,6 +45,7 @@ export const PSN = sqliteTable(
       .references(() => PTGS.id_ptgs, { onDelete: 'restrict' }),
     tgl_msk: text('tgl_msk').notNull(),
     est_sls: text('est_sls').notNull(),
+    tgl_kmbl: text('tgl_kmbl'),
     tot_hrg: integer('tot_hrg').notNull(),
     sts_psn: text('sts_psn', {
       enum: ['Antrean', 'Sedang Dicuci', 'Sedang Disetrika', 'Siap Diambil', 'Sudah Diambil'],
@@ -61,6 +62,7 @@ export const PSN = sqliteTable(
 export const DTL_PSN = sqliteTable(
   'DTL_PSN',
   {
+    id_dtl: text('id_dtl').primaryKey(),
     id_psn: text('id_psn')
       .notNull()
       .references(() => PSN.id_psn, { onDelete: 'cascade' }),
@@ -69,10 +71,7 @@ export const DTL_PSN = sqliteTable(
       .references(() => LYN.id_lyn, { onDelete: 'restrict' }),
     brt_kg: real('brt_kg').notNull(),
     hrg_trans: integer('hrg_trans').notNull(),
-  },
-  (table) => [
-    primaryKey({ columns: [table.id_psn, table.id_lyn] }),
-  ]
+  }
 );
 
 // 6. BYR (Bayar)
@@ -87,7 +86,7 @@ export const BYR = sqliteTable(
       .notNull()
       .references(() => PTGS.id_ptgs, { onDelete: 'restrict' }),
     tgl_byr: text('tgl_byr').notNull(),
-    met_byr: text('met_byr', { enum: ['Tunai', 'Transfer'] }).notNull(),
+    mtd_byr: text('mtd_byr', { enum: ['Tunai', 'Transfer'] }).notNull(),
     jml_byr: integer('jml_byr').notNull(),
     sts_byr: text('sts_byr', { enum: ['Lunas'] }).notNull(),
   },

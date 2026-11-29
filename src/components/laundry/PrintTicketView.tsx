@@ -169,7 +169,7 @@ export const PrintTicketView: React.FC<PrintTicketViewProps> = ({ data }) => {
               </div>
               <div>
                 <span className="text-[#475569]">Metode:</span>
-                <p className="font-medium text-[#1E293B] mt-0.5">{bayar.met_byr}</p>
+                <p className="font-medium text-[#1E293B] mt-0.5">{bayar.mtd_byr}</p>
               </div>
               <div>
                 <span className="text-[#475569]">Jumlah Dibayar:</span>

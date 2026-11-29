@@ -119,7 +119,7 @@ export const OrderDetailPage: React.FC = () => {
       setPaying(true);
       await api.post('/api/bayar', {
         id_psn: psn.id_psn,
-        met_byr: metByr,
+        mtd_byr: metByr,
         jml_byr: Number(jmlByr),
       });
       toast.success('Pembayaran lunas berhasil dicatat!');

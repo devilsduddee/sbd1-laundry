@@ -15,8 +15,8 @@ export const STS_PSN = [
 ] as const;
 export type StsPsn = (typeof STS_PSN)[number];
 
-export const MET_BYR = ['Tunai', 'Transfer'] as const;
-export type MetByr = (typeof MET_BYR)[number];
+export const mtd_byr = ['Tunai', 'Transfer'] as const;
+export type MetByr = (typeof mtd_byr)[number];
 
 export const STS_BYR = ['Lunas'] as const;
 export type StsByr = (typeof STS_BYR)[number];
@@ -70,7 +70,7 @@ export interface Bayar {
   id_psn: string;
   id_ptgs: string;
   tgl_byr: string;
-  met_byr: MetByr;
+  mtd_byr: MetByr;
   jml_byr: number;
   sts_byr: StsByr;
   // Join fields for UI
@@ -83,7 +83,7 @@ export interface PesananSummary extends Pesanan {
   no_hp: string;
   nm_ptgs: string;
   sts_byr: StsByr | 'Belum Lunas';
-  met_byr?: MetByr;
+  mtd_byr?: MetByr;
   tgl_byr?: string;
   jml_byr?: number;
 }
@@ -165,7 +165,7 @@ export const createPesananSchema = z.object({
   items: z.array(orderItemSchema).min(1, 'Minimal pilih satu layanan').max(50, 'Maksimal 50 layanan per tiket'),
   bayar_langsung: z
     .object({
-      met_byr: z.enum(MET_BYR),
+      mtd_byr: z.enum(mtd_byr),
       jml_byr: z.coerce.number().positive().max(1_000_000_000, 'Jumlah bayar melebihi batas wajar'),
     })
     .optional(),
@@ -180,7 +180,7 @@ export type UpdateStatusPesananInput = z.infer<typeof updateStatusPesananSchema>
 // Pembayaran (FR-06)
 export const createBayarSchema = z.object({
   id_psn: z.string().min(1, 'ID Pesanan wajib diisi').max(30, 'ID pesanan tidak valid'),
-  met_byr: z.enum(MET_BYR),
+  mtd_byr: z.enum(mtd_byr),
   jml_byr: z.coerce.number().int().positive('Jumlah bayar harus lebih dari 0').max(1_000_000_000, 'Jumlah bayar melebihi batas wajar'),
 });
 export type CreateBayarInput = z.infer<typeof createBayarSchema>;

@@ -16,9 +16,9 @@ Dokumen ini adalah aturan wajib bagi coding agent (Antigravity atau coding agent
   - `PLGN`: `id_plgn`, `nm_plgn`, `no_hp`, `alamat`
   - `PTGS`: `id_ptgs`, `nm_ptgs`, `usernm`, `passwd`, `level`
   - `LYN`: `id_lyn`, `nm_lyn`, `hrg_kg`, `est_hari`
-  - `PSN`: `id_psn`, `id_plgn`, `id_ptgs`, `tgl_msk`, `est_sls`, `tot_hrg`, `sts_psn`
-  - `DTL_PSN`: `id_psn`, `id_lyn`, `brt_kg`, `hrg_trans` (Composite PK `(id_psn, id_lyn)`)
-  - `BYR`: `id_byr`, `id_psn`, `id_ptgs`, `tgl_byr`, `met_byr`, `jml_byr`, `sts_byr`
+  - `PSN`: `id_psn`, `id_plgn`, `id_ptgs`, `tgl_msk`, `est_sls`, `tgl_kmbl`, `tot_hrg`, `sts_psn`
+  - `DTL_PSN`: `id_dtl` (PK), `id_psn`, `id_lyn`, `brt_kg`, `hrg_trans`
+  - `BYR`: `id_byr`, `id_psn`, `id_ptgs`, `tgl_byr`, `mtd_byr`, `jml_byr`, `sts_byr`
 - **Dilarang menambah fitur di luar MVP** (tanpa login pelanggan, payment gateway otomatis, notif WA, atau cicilan/DP).
 
 ### Aturan 2: Batas Maksimal 500 Baris per File (Anti-Spaghetti)

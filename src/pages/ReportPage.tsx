@@ -94,7 +94,7 @@ export const ReportPage: React.FC = () => {
         r.tot_hrg,
         `"${r.sts_psn}"`,
         `"${r.sts_byr}"`,
-        `"${r.met_byr || '-'}"`,
+        `"${r.mtd_byr || '-'}"`,
         `"${r.nm_ptgs}"`,
       ];
       csvRows.push(values.join(','));
@@ -279,7 +279,7 @@ export const ReportPage: React.FC = () => {
                       <StatusBadge status={r.sts_byr} size="sm" />
                     </TableCell>
                     <TableCell className="text-center text-xs text-[#475569] py-3 px-4">
-                      {r.met_byr || '-'}
+                      {r.mtd_byr || '-'}
                     </TableCell>
                   </TableRow>
                 ))
