@@ -1,16 +1,14 @@
 # 05 - Design System: Sistem Pengelolaan Laundry
 
-- **Versi:** 2.3
-- **Tanggal:** 2026-11-27
+- **Versi:** 3.0
+- **Tanggal:** 2026-11-29
 - **Status:** Approved
-- **Sumber input:** `04-prd.md` v1.1 (Approved), riset `ui-ux-pro-max`, preset WebGL **`@firecms/neat` (Opsi A)**, sistem Liquid Glass **`glassyui.com` (`@glassyui/glassy-theme` & `GlassButton`)**, serta kaidah `emil-design-eng` & `design-taste-frontend`.
-- **Skill digunakan:** `ui-ux-pro-max`, `design-taste-frontend`, `emil-design-eng`
+- **Sumber input:** `04-prd.md` v1.1 (Approved), riset `ui-ux-pro-max`, **Apple-Style Glassmorphism** (`backdrop-filter: blur(22px) saturate(180%)` di atas *mesh gradient*), serta kaidah `emil-design-eng`, `design-taste-frontend`, `antislop`, dan `hallmark`.
+- **Skill digunakan:** `ui-ux-pro-max`, `design-taste-frontend`, `emil-design-eng`, `antislop`, `hallmark`
 
 ## TL;DR
 
-Design system **v2.3** memadukan latar fluid gradient **`@firecms/neat`** (dan *ambient mesh* halus di workspace kasir) dengan permukaan **Liquid Glass / Glassmorphism (`glassyui.com`)** di atas struktur grid **Swiss Precision**.
-
-Mengapa perpaduan ini tepat? Gradien lembut `@firecms/neat` (`#FFFFFF`, `#EFE2CE`, `#D5ECEB`, `#E4E4E4`, `#F6FFFF`) menciptakan pencahayaan latar yang hidup; ketika dilapisi **`Card` dan `Button` bergaya Glassy UI** (`backdrop-filter: blur(14px–20px) saturate(160%)`, opasitas frosted `68%–78%`, *specular top-edge rim highlight*, dan efek *pointer bloom* saat tombol ditekan), kartu dan tombol terasa menyatu secara optik dengan gradien di belakangnya tanpa terlihat *belang-belang* sekaligus tetap menjaga kontras teks `>= 7:1` (`#0B1723`).
+Design system **v3.0** mengusung **Apple-Style Glassmorphism** di seluruh aplikasi: latar CSS *mesh gradient* (`.ambient-workspace` di `#F0F6FA` dengan aksen *sky blue*, *aqua mint*, *soft indigo*, dan *warm pearl*) dilapisi permukaan *frosted glass* (`.glass-card` `rgba(255, 255, 255, 0.58)` `blur(22px) saturate(180%)` dan `.glass-nav` `rgba(255, 255, 255, 0.64)` `blur(20px) saturate(180%)`), palet teks **Soft Slate** (`#1E293B` / `#334155` / `#475569`) + **Sky Azure** (`#0284C7`), serta tipografi **`Plus Jakarta Sans`** (`font-heading`), **`Inter`** (`font-sans`), dan **`JetBrains Mono`** (`font-mono` khusus ID tiket).
 
 ---
 
