@@ -105,10 +105,10 @@ export const CustomersPage: React.FC = () => {
       {/* Header Halaman (Output 1) */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="font-heading text-xl sm:text-2xl font-bold tracking-tight text-[#0B1723]">
+          <h1 className="font-heading text-xl sm:text-2xl font-bold tracking-tight text-[#1E293B]">
             Data Pelanggan (Output 1)
           </h1>
-          <p className="text-xs text-[#526474] mt-0.5">
+          <p className="text-xs text-[#475569] mt-0.5">
             Daftar seluruh pelanggan terdaftar dalam basis data laundry
           </p>
         </div>
@@ -129,7 +129,7 @@ export const CustomersPage: React.FC = () => {
             Cari nama pelanggan atau nomor HP
           </Label>
           <Search
-            className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-[#526474]"
+            className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-[#475569]"
             aria-hidden="true"
           />
           <Input
@@ -151,28 +151,28 @@ export const CustomersPage: React.FC = () => {
       </form>
 
       {/* Semantic Tabel Pelanggan (Solid Crisp Surface) */}
-      <div className="bg-white border border-[#E1E8EB] rounded-xl overflow-hidden shadow-[0_1px_2px_rgba(11,23,35,0.03)]">
+      <div className="glass-card rounded-2xl overflow-hidden shadow-[0_1px_2px_rgba(11,23,35,0.03)]">
         <div className="overflow-x-auto">
           <Table>
-            <TableHeader className="bg-[#F8FAFA]">
-              <TableRow className="border-b border-[#E1E8EB] text-xs hover:bg-transparent">
-                <TableHead className="py-3 px-4 font-semibold text-[#526474]">ID Pelanggan</TableHead>
-                <TableHead className="py-3 px-4 font-semibold text-[#526474]">Nama Lengkap</TableHead>
-                <TableHead className="py-3 px-4 font-semibold text-[#526474]">Nomor HP</TableHead>
-                <TableHead className="py-3 px-4 font-semibold text-[#526474]">Alamat</TableHead>
-                <TableHead className="py-3 px-4 font-semibold text-[#526474] text-right">Aksi</TableHead>
+            <TableHeader className="bg-white/40">
+              <TableRow className="border-b border-[#DCE7EC] text-xs hover:bg-transparent">
+                <TableHead className="py-3 px-4 font-semibold text-[#475569]">ID Pelanggan</TableHead>
+                <TableHead className="py-3 px-4 font-semibold text-[#475569]">Nama Lengkap</TableHead>
+                <TableHead className="py-3 px-4 font-semibold text-[#475569]">Nomor HP</TableHead>
+                <TableHead className="py-3 px-4 font-semibold text-[#475569]">Alamat</TableHead>
+                <TableHead className="py-3 px-4 font-semibold text-[#475569] text-right">Aksi</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {loading ? (
                 <TableRow>
-                  <TableCell colSpan={5} className="h-32 text-center text-xs text-[#526474]">
+                  <TableCell colSpan={5} className="h-32 text-center text-xs text-[#475569]">
                     Memuat data pelanggan...
                   </TableCell>
                 </TableRow>
               ) : customers.length === 0 ? (
                 <TableRow>
-                  <TableCell colSpan={5} className="h-32 text-center text-xs text-[#526474]">
+                  <TableCell colSpan={5} className="h-32 text-center text-xs text-[#475569]">
                     Belum ada data pelanggan.
                   </TableCell>
                 </TableRow>
@@ -180,18 +180,18 @@ export const CustomersPage: React.FC = () => {
                 customers.map((c) => (
                   <TableRow
                     key={c.id_plgn}
-                    className="hover:bg-[#F8FAFA] border-b border-[#E1E8EB] last:border-b-0"
+                    className="hover:bg-white/40 border-b border-[#DCE7EC] last:border-b-0"
                   >
-                    <TableCell className="font-mono text-xs font-semibold text-[#006EB3] py-3 px-4 tabular-nums whitespace-nowrap">
+                    <TableCell className="font-mono text-xs font-semibold text-[#0284C7] py-3 px-4 tabular-nums whitespace-nowrap">
                       {c.id_plgn}
                     </TableCell>
-                    <TableCell className="text-xs font-semibold text-[#0B1723] py-3 px-4">
+                    <TableCell className="text-xs font-semibold text-[#1E293B] py-3 px-4">
                       {c.nm_plgn}
                     </TableCell>
-                    <TableCell className="font-mono text-xs text-[#2E3E4E] tabular-nums py-3 px-4 whitespace-nowrap">
+                    <TableCell className="font-mono text-xs text-[#334155] tabular-nums py-3 px-4 whitespace-nowrap">
                       {c.no_hp}
                     </TableCell>
-                    <TableCell className="text-xs text-[#526474] py-3 px-4">
+                    <TableCell className="text-xs text-[#475569] py-3 px-4">
                       {c.alamat}
                     </TableCell>
                     <TableCell className="text-right py-3 px-4">
@@ -199,7 +199,7 @@ export const CustomersPage: React.FC = () => {
                         variant="ghost"
                         size="sm"
                         onClick={() => openEditDialog(c)}
-                        className="text-[#006EB3] hover:text-[#0B1723] h-8 px-2.5 text-xs gap-1.5 font-medium"
+                        className="text-[#0284C7] hover:text-[#1E293B] h-8 px-2.5 text-xs gap-1.5 font-medium"
                       >
                         <Edit2 className="size-3.5" aria-hidden="true" />
                         Ubah
@@ -217,7 +217,7 @@ export const CustomersPage: React.FC = () => {
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
         <DialogContent className="rounded-lg max-w-sm">
           <DialogHeader>
-            <DialogTitle className="font-heading text-base font-bold text-[#0B1723]">
+            <DialogTitle className="font-heading text-base font-bold text-[#1E293B]">
               {isEdit ? 'Ubah Data Pelanggan' : 'Tambah Pelanggan Baru'}
             </DialogTitle>
           </DialogHeader>

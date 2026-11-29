@@ -76,20 +76,20 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
   const mobileNavItems = getMobileNavItems(user?.level);
 
   return (
-    <div className="min-h-[100dvh] ambient-workspace text-[#0B1723] flex flex-col md:flex-row font-sans">
+    <div className="min-h-[100dvh] ambient-workspace text-[#1E293B] flex flex-col md:flex-row font-sans">
       {/* Desktop Sidebar (Crisp Solid Surface, print:hidden) */}
-      <aside className="print:hidden hidden md:flex flex-col w-64 bg-white border-r border-[#E1E8EB] p-5 sticky top-0 h-screen shrink-0 justify-between">
+      <aside className="print:hidden hidden md:flex flex-col w-64 glass-card border-r border-white/80 p-5 sticky top-0 h-screen shrink-0 justify-between">
         <div className="flex flex-col gap-6">
           {/* Brand Header */}
           <div className="flex items-center gap-3 px-2 py-1">
-            <div className="size-10 rounded-md bg-[#006EB3] flex items-center justify-center text-white shrink-0">
+            <div className="size-10 rounded-md bg-[#0284C7] flex items-center justify-center text-white shrink-0">
               <QwashLogo variant="symbol" size="sm" className="text-white" />
             </div>
             <div>
-              <h1 className="font-heading font-bold text-sm text-[#0B1723] leading-tight tracking-tight">
+              <h1 className="font-heading font-bold text-sm text-[#1E293B] leading-tight tracking-tight">
                 Qwash Laundry
               </h1>
-              <p className="text-xs text-[#526474]">Sistem Pengelolaan</p>
+              <p className="text-xs text-[#475569]">Sistem Pengelolaan</p>
             </div>
           </div>
 
@@ -109,14 +109,14 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                   className={cn(
                     'flex items-center gap-3 px-3.5 py-2.5 rounded-md text-xs transition-colors duration-150 touch-manipulation',
                     isActive
-                      ? 'bg-[#EEF6FB] text-[#0B1723] font-semibold border border-[#C2DDF0]'
-                      : 'text-[#2E3E4E] font-medium border border-transparent hover:bg-[#F1F5F6] hover:text-[#0B1723]'
+                      ? 'bg-[#EEF6FB] text-[#1E293B] font-semibold border border-[#C2DDF0]'
+                      : 'text-[#334155] font-medium border border-transparent hover:bg-[#EEF5F7] hover:text-[#1E293B]'
                   )}
                 >
                   <Icon
                     className={cn(
                       'size-4 shrink-0 stroke-[1.75]',
-                      isActive ? 'text-[#006EB3]' : 'text-[#526474]'
+                      isActive ? 'text-[#0284C7]' : 'text-[#475569]'
                     )}
                     aria-hidden="true"
                   />
@@ -128,15 +128,15 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
         </div>
 
         {/* User Info & Logout Desktop */}
-        <div className="pt-4 border-t border-[#E1E8EB] flex flex-col gap-3">
+        <div className="pt-4 border-t border-[#DCE7EC] flex flex-col gap-3">
           <div className="flex items-center justify-between px-2">
             <div className="flex flex-col min-w-0">
-              <span className="text-xs font-semibold text-[#0B1723] leading-tight truncate">
+              <span className="text-xs font-semibold text-[#1E293B] leading-tight truncate">
                 {user?.nm_ptgs}
               </span>
-              <span className="text-xs text-[#526474] font-mono mt-0.5 truncate">
+              <span className="text-xs text-[#475569] font-mono mt-0.5 truncate">
                 @{user?.usernm} |{' '}
-                <span className="font-semibold text-[#006EB3] font-sans">{user?.level}</span>
+                <span className="font-semibold text-[#0284C7] font-sans">{user?.level}</span>
               </span>
             </div>
           </div>
@@ -144,7 +144,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
             variant="outline"
             size="sm"
             onClick={handleLogout}
-            className="w-full justify-center gap-2 text-[#2E3E4E] hover:text-[#B91C1C] hover:bg-[#FEF2F2] hover:border-[#FECACA] text-xs font-semibold"
+            className="w-full justify-center gap-2 text-[#334155] hover:text-[#B91C1C] hover:bg-[#FEF2F2] hover:border-[#FECACA] text-xs font-semibold"
           >
             <LogOut className="size-3.5 stroke-[1.75]" aria-hidden="true" />
             Keluar Sesi
@@ -153,17 +153,17 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
       </aside>
 
       {/* Mobile Top Header (print:hidden) */}
-      <header className="print:hidden md:hidden flex items-center justify-between bg-white border-b border-[#E1E8EB] px-4 h-16 sticky top-0 z-30 pt-safe">
+      <header className="print:hidden md:hidden flex items-center justify-between glass-nav border-b border-white/80 px-4 h-16 sticky top-0 z-30 pt-safe">
         <div className="flex items-center gap-2.5 min-w-0">
-          <div className="size-8 rounded-md bg-[#006EB3] flex items-center justify-center text-white shrink-0">
+          <div className="size-8 rounded-md bg-[#0284C7] flex items-center justify-center text-white shrink-0">
             <QwashLogo variant="symbol" size="sm" className="text-white" />
           </div>
           <div className="leading-tight min-w-0">
-            <span className="font-semibold text-xs text-[#0B1723] block truncate">
+            <span className="font-semibold text-xs text-[#1E293B] block truncate">
               {user?.nm_ptgs}
             </span>
-            <span className="text-xs text-[#526474] font-medium block">
-              Peran: <strong className="text-[#006EB3]">{user?.level}</strong>
+            <span className="text-xs text-[#475569] font-medium block">
+              Peran: <strong className="text-[#0284C7]">{user?.level}</strong>
             </span>
           </div>
         </div>
@@ -175,11 +175,11 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
               className={cn(
                 'flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-semibold transition-colors touch-manipulation min-h-[36px]',
                 location.pathname.startsWith('/petugas')
-                  ? 'bg-[#EEF6FB] text-[#006EB3] border border-[#C2DDF0]'
-                  : 'bg-[#F8FAFA] text-[#0B1723] hover:bg-[#F1F5F6] border border-[#E1E8EB]'
+                  ? 'bg-[#EEF6FB] text-[#0284C7] border border-[#C2DDF0]'
+                  : 'bg-white/40 text-[#1E293B] hover:bg-[#EEF5F7] border border-[#DCE7EC]'
               )}
             >
-              <ShieldCheck className="size-3.5 shrink-0 text-[#006EB3]" aria-hidden="true" />
+              <ShieldCheck className="size-3.5 shrink-0 text-[#0284C7]" aria-hidden="true" />
               <span className="text-xs">Petugas</span>
             </NavLink>
           )}
@@ -188,7 +188,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
             variant="ghost"
             size="sm"
             onClick={handleLogout}
-            className="text-[#526474] hover:text-[#B91C1C] hover:bg-[#FEF2F2] px-2.5 text-xs gap-1.5 font-medium"
+            className="text-[#475569] hover:text-[#B91C1C] hover:bg-[#FEF2F2] px-2.5 text-xs gap-1.5 font-medium"
             aria-label="Keluar dari sesi"
           >
             <LogOut className="size-3.5" aria-hidden="true" />
@@ -205,7 +205,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
       {/* Mobile Bottom Navigation Bar (print:hidden) */}
       <nav
         aria-label="Navigasi Bawah Ponsel"
-        className="print:hidden md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white border-t border-[#E1E8EB] pb-safe"
+        className="print:hidden md:hidden fixed bottom-0 left-0 right-0 z-40 glass-nav border-t border-white/80 pb-safe"
       >
         <div
           className={cn(
@@ -229,15 +229,15 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                 to={item.to}
                 className={cn(
                   'group flex flex-col items-center justify-center h-full py-1.5 px-0.5 touch-manipulation select-none min-w-0 transition-transform duration-150 active:scale-[0.94]',
-                  isActive ? 'text-[#006EB3]' : 'text-[#526474] hover:text-[#0B1723]'
+                  isActive ? 'text-[#0284C7]' : 'text-[#475569] hover:text-[#1E293B]'
                 )}
               >
                 <div
                   className={cn(
                     'p-1.5 rounded-md transition-colors duration-150 flex items-center justify-center',
                     isActive
-                      ? 'bg-[#EEF6FB] text-[#006EB3] border border-[#C2DDF0]'
-                      : 'text-[#526474] group-hover:bg-[#F1F5F6] group-hover:text-[#0B1723]'
+                      ? 'bg-[#EEF6FB] text-[#0284C7] border border-[#C2DDF0]'
+                      : 'text-[#475569] group-hover:bg-[#EEF5F7] group-hover:text-[#1E293B]'
                   )}
                 >
                   <Icon className="size-4 shrink-0 stroke-[1.8]" aria-hidden="true" />
@@ -245,7 +245,7 @@ export const AppShell: React.FC<{ children: React.ReactNode }> = ({ children }) 
                 <span
                   className={cn(
                     'text-[11px] tracking-tight leading-none mt-1 text-center truncate max-w-full px-0.5 transition-colors',
-                    isActive ? 'font-bold text-[#0B1723]' : 'font-medium text-[#526474]'
+                    isActive ? 'font-bold text-[#1E293B]' : 'font-medium text-[#475569]'
                   )}
                 >
                   {item.shortLabel}

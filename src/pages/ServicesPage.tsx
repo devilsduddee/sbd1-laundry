@@ -131,10 +131,10 @@ export const ServicesPage: React.FC = () => {
       {/* Header Halaman (Output 2) */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="font-heading text-xl sm:text-2xl font-bold tracking-tight text-[#0B1723]">
+          <h1 className="font-heading text-xl sm:text-2xl font-bold tracking-tight text-[#1E293B]">
             Data Layanan Laundry (Output 2)
           </h1>
-          <p className="text-xs text-[#526474] mt-0.5">
+          <p className="text-xs text-[#475569] mt-0.5">
             Daftar paket layanan cuci, tarif per kg/satuan, dan estimasi pengerjaan
           </p>
         </div>
@@ -153,11 +153,11 @@ export const ServicesPage: React.FC = () => {
       {/* Grid Layanan Swiss Style */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {loading ? (
-          <div className="col-span-full h-32 flex items-center justify-center text-xs text-[#526474]">
+          <div className="col-span-full h-32 flex items-center justify-center text-xs text-[#475569]">
             Memuat daftar layanan...
           </div>
         ) : services.length === 0 ? (
-          <div className="col-span-full h-32 flex items-center justify-center text-xs text-[#526474]">
+          <div className="col-span-full h-32 flex items-center justify-center text-xs text-[#475569]">
             Belum ada data layanan.
           </div>
         ) : (
@@ -168,36 +168,36 @@ export const ServicesPage: React.FC = () => {
             >
               <CardHeader className="p-4 pb-2">
                 <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs font-semibold text-[#0B1723] bg-[#F1F5F6] border border-[#E1E8EB] px-2 py-0.5 rounded-md tabular-nums">
+                  <span className="font-mono text-xs font-semibold text-[#1E293B] bg-[#EEF5F7] border border-[#DCE7EC] px-2 py-0.5 rounded-md tabular-nums">
                     {l.id_lyn}
                   </span>
-                  <div className="flex items-center gap-1 text-xs text-[#526474] bg-[#F8FAFA] border border-[#E1E8EB] px-2 py-0.5 rounded-md font-mono font-medium tabular-nums">
-                    <Clock className="size-3 text-[#006EB3]" aria-hidden="true" />
+                  <div className="flex items-center gap-1 text-xs text-[#475569] bg-[#F8FAFA] border border-[#DCE7EC] px-2 py-0.5 rounded-md font-mono font-medium tabular-nums">
+                    <Clock className="size-3 text-[#0284C7]" aria-hidden="true" />
                     <span>{l.est_hari} Hari</span>
                   </div>
                 </div>
-                <CardTitle className="text-sm font-bold text-[#0B1723] mt-3">
+                <CardTitle className="text-sm font-bold text-[#1E293B] mt-3">
                   {l.nm_lyn}
                 </CardTitle>
               </CardHeader>
 
               <CardContent className="p-4 pt-2">
-                <div className="pt-2 border-t border-[#E1E8EB] flex items-baseline justify-between">
-                  <span className="text-xs text-[#526474]">Tarif:</span>
-                  <span className="font-mono text-base font-bold text-[#006EB3] tabular-nums">
+                <div className="pt-2 border-t border-[#DCE7EC] flex items-baseline justify-between">
+                  <span className="text-xs text-[#475569]">Tarif:</span>
+                  <span className="font-mono text-base font-bold text-[#0284C7] tabular-nums">
                     {formatRupiah(l.hrg_kg)}
-                    <span className="text-xs text-[#526474] font-sans font-normal"> /kg</span>
+                    <span className="text-xs text-[#475569] font-sans font-normal"> /kg</span>
                   </span>
                 </div>
 
                 {isAdmin && (
-                  <div className="flex items-center justify-end gap-1 mt-3 pt-2 border-t border-[#E1E8EB]">
+                  <div className="flex items-center justify-end gap-1 mt-3 pt-2 border-t border-[#DCE7EC]">
                     <Button
                       variant="ghost"
                       size="icon"
                       aria-label={`Ubah ${l.nm_lyn}`}
                       onClick={() => openEditDialog(l)}
-                      className="sm:size-8 text-[#006EB3] hover:text-[#0B1723]"
+                      className="sm:size-8 text-[#0284C7] hover:text-[#1E293B]"
                     >
                       <Edit2 className="size-3.5" aria-hidden="true" />
                     </Button>
@@ -222,7 +222,7 @@ export const ServicesPage: React.FC = () => {
       <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
         <DialogContent className="rounded-lg max-w-sm">
           <DialogHeader>
-            <DialogTitle className="font-heading text-base font-bold text-[#0B1723]">
+            <DialogTitle className="font-heading text-base font-bold text-[#1E293B]">
               {isEdit ? 'Ubah Data Layanan' : 'Tambah Layanan Baru'}
             </DialogTitle>
           </DialogHeader>

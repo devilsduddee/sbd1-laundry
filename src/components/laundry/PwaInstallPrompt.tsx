@@ -123,23 +123,23 @@ export const PwaInstallPrompt: React.FC = () => {
     >
       <div
         ref={cardRef}
-        className="glass-float max-w-md mx-auto rounded-2xl p-3.5 text-[#0B1723]"
+        className="glass-float max-w-md mx-auto rounded-2xl p-3.5 text-[#1E293B]"
       >
         <div className="flex items-start gap-3">
-          <div className="size-10 rounded-md bg-[#006EB3] text-white flex items-center justify-center shrink-0">
+          <div className="size-10 rounded-md bg-[#0284C7] text-white flex items-center justify-center shrink-0">
             <Smartphone className="size-5 stroke-[1.75]" aria-hidden="true" />
           </div>
 
           <div className="flex-1 min-w-0 space-y-1">
             <div className="flex items-start justify-between gap-2">
-              <h2 className="font-heading text-xs font-bold text-[#0B1723] leading-tight">
+              <h2 className="font-heading text-xs font-bold text-[#1E293B] leading-tight">
                 Pasang Aplikasi Qwash di HP
               </h2>
               <button
                 type="button"
                 onClick={handleDismiss}
                 aria-label="Tutup pemberitahuan pasang aplikasi"
-                className="text-[#526474] hover:text-[#0B1723] p-1 -mr-1 -mt-1 rounded-sm"
+                className="text-[#475569] hover:text-[#1E293B] p-1 -mr-1 -mt-1 rounded-sm"
               >
                 <X className="size-4" aria-hidden="true" />
               </button>
@@ -147,7 +147,7 @@ export const PwaInstallPrompt: React.FC = () => {
 
             {deferredPrompt ? (
               <>
-                <p className="text-xs text-[#526474] leading-snug">
+                <p className="text-xs text-[#475569] leading-snug">
                   Tambahkan ke layar utama untuk akses lebih cepat tanpa membuka browser.
                 </p>
                 <div className="pt-1.5 flex items-center gap-2">
@@ -172,25 +172,25 @@ export const PwaInstallPrompt: React.FC = () => {
                 </div>
               </>
             ) : isIos ? (
-              <p className="text-xs text-[#526474] leading-relaxed">
+              <p className="text-xs text-[#475569] leading-relaxed">
                 Ketuk ikon{' '}
-                <span className="inline-flex items-center font-semibold text-[#006EB3]">
+                <span className="inline-flex items-center font-semibold text-[#0284C7]">
                   <Share className="size-3.5 mx-0.5" aria-hidden="true" /> Bagikan
                 </span>{' '}
                 di Safari, lalu pilih{' '}
-                <span className="inline-flex items-center font-semibold text-[#0B1723]">
+                <span className="inline-flex items-center font-semibold text-[#1E293B]">
                   <PlusSquare className="size-3.5 mx-0.5" aria-hidden="true" /> Tambah ke Layar Utama
                 </span>
                 .
               </p>
             ) : (
-              <p className="text-xs text-[#526474] leading-relaxed">
+              <p className="text-xs text-[#475569] leading-relaxed">
                 Buka menu browser{' '}
-                <span className="inline-flex items-center font-semibold text-[#0B1723]">
+                <span className="inline-flex items-center font-semibold text-[#1E293B]">
                   <MoreVertical className="size-3.5 mx-0.5" aria-hidden="true" />
                 </span>{' '}
-                lalu pilih <strong className="text-[#0B1723]">Instal Aplikasi</strong> atau{' '}
-                <strong className="text-[#0B1723]">Tambahkan ke Layar Utama</strong>.
+                lalu pilih <strong className="text-[#1E293B]">Instal Aplikasi</strong> atau{' '}
+                <strong className="text-[#1E293B]">Tambahkan ke Layar Utama</strong>.
               </p>
             )}
           </div>

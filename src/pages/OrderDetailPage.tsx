@@ -58,8 +58,8 @@ export const OrderDetailPage: React.FC = () => {
 
   if (loading || !data) {
     return (
-      <div className="flex justify-center items-center h-64 text-xs text-[#526474]">
-        <Loader2 className="mr-2 size-5 animate-spin text-[#006EB3]" aria-hidden="true" />
+      <div className="flex justify-center items-center h-64 text-xs text-[#475569]">
+        <Loader2 className="mr-2 size-5 animate-spin text-[#0284C7]" aria-hidden="true" />
         Memuat detail pesanan...
       </div>
     );
@@ -153,10 +153,10 @@ export const OrderDetailPage: React.FC = () => {
 
       {/* Stepper Progress & Aksi Cepat Operasional (print:hidden) */}
       <Card className="print:hidden overflow-hidden">
-        <CardHeader className="bg-white/40 border-b border-[#0B1723]/[0.07] text-[#0B1723] p-4">
+        <CardHeader className="bg-white/40 border-b border-[#1E293B]/[0.07] text-[#1E293B] p-4">
           <CardTitle className="font-heading text-sm font-bold flex justify-between items-center gap-2">
             <span>Pelacakan Progres Pengerjaan Cucian</span>
-            <span className="font-mono text-xs px-2 py-0.5 rounded-sm bg-[#EEF6FB] text-[#006EB3] border border-[#C2DDF0] tabular-nums">
+            <span className="font-mono text-xs px-2 py-0.5 rounded-sm bg-[#EEF6FB] text-[#0284C7] border border-[#C2DDF0] tabular-nums">
               {psn.id_psn}
             </span>
           </CardTitle>
@@ -165,8 +165,8 @@ export const OrderDetailPage: React.FC = () => {
           <OrderStepper currentStatus={psn.sts_psn} />
 
           {/* Action Bar Berdasarkan Status & Role */}
-          <div className="pt-3 border-t border-[#E1E8EB] flex flex-wrap items-center justify-between gap-3">
-            <div className="text-xs text-[#526474] font-medium">
+          <div className="pt-3 border-t border-[#DCE7EC] flex flex-wrap items-center justify-between gap-3">
+            <div className="text-xs text-[#475569] font-medium">
               Aksi operasional selanjutnya:
             </div>
 
@@ -271,19 +271,19 @@ export const OrderDetailPage: React.FC = () => {
       <Dialog open={modalBayarOpen} onOpenChange={setModalBayarOpen}>
         <DialogContent className="rounded-lg max-w-sm">
           <DialogHeader>
-            <DialogTitle className="font-heading text-base font-bold text-[#0B1723]">
+            <DialogTitle className="font-heading text-base font-bold text-[#1E293B]">
               Catat Pembayaran Lunas
             </DialogTitle>
           </DialogHeader>
           <form onSubmit={handleSavePayment} className="space-y-4 py-2 text-xs">
-            <div className="p-3 bg-[#F8FAFA] rounded-md border border-[#E1E8EB] space-y-1.5">
+            <div className="p-3 bg-[#F8FAFA] rounded-md border border-[#DCE7EC] space-y-1.5">
               <div className="flex justify-between">
-                <span className="text-[#526474]">ID Tiket:</span>
-                <span className="font-mono font-semibold text-[#0B1723] tabular-nums">{psn.id_psn}</span>
+                <span className="text-[#475569]">ID Tiket:</span>
+                <span className="font-mono font-semibold text-[#1E293B] tabular-nums">{psn.id_psn}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-[#526474]">Total Tagihan:</span>
-                <span className="font-mono font-bold text-[#006EB3] tabular-nums">
+                <span className="text-[#475569]">Total Tagihan:</span>
+                <span className="font-mono font-bold text-[#0284C7] tabular-nums">
                   {formatRupiah(psn.tot_hrg)}
                 </span>
               </div>
@@ -319,7 +319,7 @@ export const OrderDetailPage: React.FC = () => {
                 className="font-mono tabular-nums"
               />
               {jmlByr > psn.tot_hrg && (
-                <p className="text-xs font-mono text-[#526474] tabular-nums">
+                <p className="text-xs font-mono text-[#475569] tabular-nums">
                   Kembalian: {formatRupiah(jmlByr - psn.tot_hrg)}
                 </p>
               )}

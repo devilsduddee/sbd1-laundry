@@ -25,8 +25,8 @@ const ProtectedRoute: React.FC<{
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-[#F8FAFA] text-xs text-[#526474]">
-        <Loader2 className="mr-2 size-5 animate-spin text-[#006EB3]" aria-hidden="true" />
+      <div className="min-h-screen flex items-center justify-center bg-[#F8FAFA] text-xs text-[#475569]">
+        <Loader2 className="mr-2 size-5 animate-spin text-[#0284C7]" aria-hidden="true" />
         Memeriksa sesi login...
       </div>
     );

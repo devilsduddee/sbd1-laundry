@@ -56,7 +56,7 @@ export const QuickCustomerDialog: React.FC<QuickCustomerDialogProps> = ({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="rounded-lg max-w-sm">
         <DialogHeader>
-          <DialogTitle className="font-heading text-base font-bold text-[#0B1723]">
+          <DialogTitle className="font-heading text-base font-bold text-[#1E293B]">
             Tambah Pelanggan Baru
           </DialogTitle>
         </DialogHeader>

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, lazy, Suspense } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   Lock,
@@ -16,7 +16,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 
-const NeatBackground = lazy(() => import('@/components/laundry/NeatBackground'));
+
 
 type DemoRole = 'admin' | 'kasir' | 'operasional';
 
@@ -100,32 +100,21 @@ export const LoginPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen relative bg-[#F8FAFA] text-[#0B1723] flex flex-col justify-center overflow-x-clip font-sans">
-      {/* Full-Screen Unified Ambient @firecms/neat Background */}
-      <div className="fixed inset-0 z-0 pointer-events-none print:hidden" aria-hidden="true">
-        <Suspense
-          fallback={
-            <div className="w-full h-full bg-[#F1F5F6]" />
-          }
-        >
-          <NeatBackground />
-        </Suspense>
-        <div className="absolute inset-0 bg-[#F8FAFA]/40" />
-      </div>
+    <div className="min-h-screen relative ambient-workspace text-[#1E293B] flex flex-col justify-center overflow-x-clip font-sans">
 
       <div className="relative z-10 w-full max-w-6xl mx-auto min-h-screen grid grid-cols-1 lg:grid-cols-12 items-center gap-8 px-4 sm:px-8 py-8 pt-safe pb-safe">
         {/* Kolom Kiri: Brand & Spec Showcase di atas kanvas Neat */}
         <div className="hidden lg:flex lg:col-span-6 xl:col-span-7 flex-col justify-between min-h-[560px] pr-6">
           {/* Top Brand Logo */}
           <div className="flex items-center gap-3">
-            <div className="size-10 rounded-md bg-[#006EB3] flex items-center justify-center text-white shrink-0 shadow-[0_1px_2px_rgba(11,23,35,0.12)]">
+            <div className="size-10 rounded-md bg-[#0284C7] flex items-center justify-center text-white shrink-0 shadow-[0_1px_2px_rgba(11,23,35,0.12)]">
               <QwashLogo variant="symbol" size="sm" className="text-white" />
             </div>
             <div>
-              <span className="font-heading font-bold text-lg tracking-tight block text-[#0B1723] leading-tight">
+              <span className="font-heading font-bold text-lg tracking-tight block text-[#1E293B] leading-tight">
                 Qwash Laundry
               </span>
-              <span className="text-[#526474] text-xs font-medium">
+              <span className="text-[#475569] text-xs font-medium">
                 Operational POS portal
               </span>
             </div>
@@ -134,52 +123,52 @@ export const LoginPage: React.FC = () => {
           {/* Middle Value Proposition & Frosted Glassy UI Matrix Card */}
           <div className="space-y-7 max-w-lg my-auto py-8">
             <div className="space-y-3">
-              <h1 className="font-heading text-3xl xl:text-4xl font-bold tracking-tight leading-tight text-[#0B1723]">
+              <h1 className="font-heading text-3xl xl:text-4xl font-bold tracking-tight leading-tight text-[#1E293B]">
                 Operasional Cepat, Terdata, dan Presisi.
               </h1>
-              <p className="text-sm text-[#2E3E4E] leading-relaxed font-medium">
+              <p className="text-sm text-[#334155] leading-relaxed font-medium">
                 Kendali penuh siklus cucian mulai dari penerimaan kasir, penimbangan kiloan akurat, pelacakan proses cuci-setrika, hingga serah terima lunas.
               </p>
             </div>
 
             {/* Frosted Glassy UI Technical Matrix Card */}
             <div className="glass-card p-5 rounded-2xl space-y-4">
-              <div className="flex items-center justify-between pb-3 border-b border-[#0B1723]/[0.08] text-xs">
+              <div className="flex items-center justify-between pb-3 border-b border-[#1E293B]/[0.08] text-xs">
                 <div className="flex items-center gap-2.5">
                   <span className="size-2 rounded-full bg-[#166534]" />
-                  <span className="text-[#0B1723] text-xs font-semibold">
+                  <span className="text-[#1E293B] text-xs font-semibold">
                     System status: Ready
                   </span>
                 </div>
-                <span className="px-2 py-0.5 rounded-md bg-white/80 text-[#2E3E4E] border border-[#DCE5E9] text-xs font-semibold">
+                <span className="px-2 py-0.5 rounded-md bg-white/80 text-[#334155] border border-[#DCE5E9] text-xs font-semibold">
                   Turso libSQL
                 </span>
               </div>
 
               <div className="grid grid-cols-3 gap-3">
                 <div className="p-3 rounded-xl bg-white/55 border border-white/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] space-y-1">
-                  <span className="text-xs text-[#526474] block">Antrean</span>
-                  <span className="text-sm font-bold text-[#0B1723] block">Real-time</span>
+                  <span className="text-xs text-[#475569] block">Antrean</span>
+                  <span className="text-sm font-bold text-[#1E293B] block">Real-time</span>
                 </div>
                 <div className="p-3 rounded-xl bg-white/55 border border-white/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] space-y-1">
-                  <span className="text-xs text-[#526474] block">Kalkulasi</span>
-                  <span className="text-sm font-bold text-[#0B1723] block">Server-side</span>
+                  <span className="text-xs text-[#475569] block">Kalkulasi</span>
+                  <span className="text-sm font-bold text-[#1E293B] block">Server-side</span>
                 </div>
                 <div className="p-3 rounded-xl bg-white/55 border border-white/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] space-y-1">
-                  <span className="text-xs text-[#526474] block">Keamanan</span>
-                  <span className="text-sm font-bold text-[#0B1723] block">Stateless JWT</span>
+                  <span className="text-xs text-[#475569] block">Keamanan</span>
+                  <span className="text-sm font-bold text-[#1E293B] block">Stateless JWT</span>
                 </div>
               </div>
 
-              <div className="flex items-center gap-2 text-xs text-[#2E3E4E] pt-1 font-medium">
-                <ShieldCheck className="size-4 text-[#006EB3] shrink-0" aria-hidden="true" />
+              <div className="flex items-center gap-2 text-xs text-[#334155] pt-1 font-medium">
+                <ShieldCheck className="size-4 text-[#0284C7] shrink-0" aria-hidden="true" />
                 <span>3 Peran Terpisah: Kasir, Tim Operasional Cuci, dan Administrator</span>
               </div>
             </div>
           </div>
 
           {/* Bottom Academic Credits */}
-          <div className="pt-4 border-t border-[#0B1723]/[0.08] flex justify-between items-center text-xs text-[#526474] font-medium">
+          <div className="pt-4 border-t border-[#1E293B]/[0.08] flex justify-between items-center text-xs text-[#475569] font-medium">
             <span>Tugas Besar Sistem Basis Data 1</span>
             <span>Kelas 3IA01</span>
           </div>
@@ -195,7 +184,7 @@ export const LoginPage: React.FC = () => {
                 variant="ghost"
                 size="sm"
                 onClick={() => navigate('/')}
-                className="group text-xs gap-1.5 text-[#2E3E4E] font-medium px-2.5 -ml-2.5"
+                className="group text-xs gap-1.5 text-[#334155] font-medium px-2.5 -ml-2.5"
               >
                 <ArrowLeft
                   className="size-3.5 transition-transform duration-150 [transition-timing-function:cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:-translate-x-[3px]"
@@ -204,7 +193,7 @@ export const LoginPage: React.FC = () => {
                 <span>Beranda Publik</span>
               </Button>
 
-              <span className="text-xs font-semibold px-2 py-0.5 rounded-sm bg-[#F1F5F6] text-[#2E3E4E] border border-[#E1E8EB]">
+              <span className="text-xs font-semibold px-2 py-0.5 rounded-sm bg-[#EEF5F7] text-[#334155] border border-[#DCE7EC]">
                 Qwash v2.3
               </span>
             </div>
@@ -212,10 +201,10 @@ export const LoginPage: React.FC = () => {
             {/* Form Container */}
             <div className="space-y-6">
               <div className="space-y-1.5">
-                <h2 className="font-heading text-2xl font-bold text-[#0B1723] tracking-tight">
+                <h2 className="font-heading text-2xl font-bold text-[#1E293B] tracking-tight">
                   Masuk ke Portal Petugas
                 </h2>
-                <p className="text-xs text-[#526474]">
+                <p className="text-xs text-[#475569]">
                   Masukkan kredensial akun staf untuk memulai pengerjaan
                 </p>
               </div>
@@ -232,12 +221,12 @@ export const LoginPage: React.FC = () => {
 
               <form onSubmit={handleSubmit} className="space-y-4">
                 <div className="space-y-1.5">
-                  <Label htmlFor="usernm" className="text-xs font-semibold text-[#0B1723]">
+                  <Label htmlFor="usernm" className="text-xs font-semibold text-[#1E293B]">
                     Username Petugas
                   </Label>
                   <div className="relative">
                     <User
-                      className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-[#526474]"
+                      className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-[#475569]"
                       aria-hidden="true"
                     />
                     <Input
@@ -249,7 +238,7 @@ export const LoginPage: React.FC = () => {
                         setUsernm(e.target.value);
                         setActiveRole(null);
                       }}
-                      className="pl-10 h-11 rounded-md border-[#E1E8EB] focus-visible:ring-[#0B253B] text-sm font-medium text-[#0B1723] bg-white"
+                      className="pl-10 h-11 rounded-md border-[#DCE7EC] focus-visible:ring-[#0B253B] text-sm font-medium text-[#1E293B] bg-white"
                       autoComplete="username"
                       autoCapitalize="none"
                       autoCorrect="off"
@@ -261,12 +250,12 @@ export const LoginPage: React.FC = () => {
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label htmlFor="passwd" className="text-xs font-semibold text-[#0B1723]">
+                  <Label htmlFor="passwd" className="text-xs font-semibold text-[#1E293B]">
                     Kata Sandi
                   </Label>
                   <div className="relative">
                     <Lock
-                      className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-[#526474]"
+                      className="absolute left-3.5 top-1/2 -translate-y-1/2 size-4 text-[#475569]"
                       aria-hidden="true"
                     />
                     <Input
@@ -278,7 +267,7 @@ export const LoginPage: React.FC = () => {
                         setPasswd(e.target.value);
                         setActiveRole(null);
                       }}
-                      className="pl-10 pr-10 h-11 rounded-md border-[#E1E8EB] focus-visible:ring-[#0B253B] text-sm font-medium text-[#0B1723] bg-white"
+                      className="pl-10 pr-10 h-11 rounded-md border-[#DCE7EC] focus-visible:ring-[#0B253B] text-sm font-medium text-[#1E293B] bg-white"
                       autoComplete="current-password"
                       disabled={loading}
                       required
@@ -286,7 +275,7 @@ export const LoginPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#526474] hover:text-[#0B1723] p-1 rounded-sm"
+                      className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#475569] hover:text-[#1E293B] p-1 rounded-sm"
                       aria-label={showPassword ? 'Sembunyikan password' : 'Lihat password'}
                     >
                       {showPassword ? (
@@ -301,8 +290,8 @@ export const LoginPage: React.FC = () => {
                 {/* Akun Demo Cepat (Quick Login Tabs) */}
                 <div className="pt-2 space-y-2">
                   <div className="flex justify-between items-center text-xs">
-                    <span className="font-semibold text-[#2E3E4E]">Pilih Akun Demo Cepat:</span>
-                    <span className="text-[#526474]">1-klik langsung terisi</span>
+                    <span className="font-semibold text-[#334155]">Pilih Akun Demo Cepat:</span>
+                    <span className="text-[#475569]">1-klik langsung terisi</span>
                   </div>
                   <div className="grid grid-cols-3 gap-2">
                     {DEMO_ACCOUNTS.map((acc) => {
@@ -314,14 +303,14 @@ export const LoginPage: React.FC = () => {
                           onClick={() => handleSelectDemo(acc)}
                           className={`p-2.5 rounded-xl text-left flex flex-col justify-between transition-[transform,background-color,border-color,box-shadow] duration-150 [transition-timing-function:cubic-bezier(0.22,0.8,0.3,1)] [@media(hover:hover)_and_(pointer:fine)]:hover:-translate-y-[1px] active:translate-y-[1px] active:scale-[0.985] active:duration-75 touch-manipulation cursor-pointer ${
                             isSelected
-                              ? 'glass-btn-tonal text-[#0B1723] ring-1 ring-[#006EB3]'
-                              : 'glass-btn-soft text-[#2E3E4E]'
+                              ? 'glass-btn-tonal text-[#1E293B] ring-1 ring-[#0284C7]'
+                              : 'glass-btn-soft text-[#334155]'
                           }`}
                         >
-                          <span className="text-xs font-bold leading-tight truncate text-[#0B1723]">
+                          <span className="text-xs font-bold leading-tight truncate text-[#1E293B]">
                             {acc.title}
                           </span>
-                          <span className="text-xs font-mono text-[#526474] mt-1">
+                          <span className="text-xs font-mono text-[#475569] mt-1">
                             @{acc.user}
                           </span>
                         </button>
@@ -350,7 +339,7 @@ export const LoginPage: React.FC = () => {
               </form>
             </div>
 
-            <div className="text-center text-xs text-[#526474] pt-4 border-t border-[#E1E8EB]">
+            <div className="text-center text-xs text-[#475569] pt-4 border-t border-[#DCE7EC]">
               <span>&copy; 2026 Qwash Laundry &amp; Hygienic Care. Sistem Basis Data.</span>
             </div>
           </div>

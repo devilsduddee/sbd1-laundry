@@ -22,12 +22,12 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({
   className,
   size = 'default',
 }) => {
-  let styleClass = 'bg-[#F1F5F6] text-[#334155] border-[#D5DEE2]';
+  let styleClass = 'bg-[#EEF5F7] text-[#334155] border-[#D5DEE2]';
   let Icon: React.ElementType = Clock;
 
   switch (status) {
     case 'Antrean':
-      styleClass = 'bg-[#F1F5F6] text-[#334155] border-[#D5DEE2]';
+      styleClass = 'bg-[#EEF5F7] text-[#334155] border-[#D5DEE2]';
       Icon = Clock;
       break;
     case 'Sedang Dicuci':

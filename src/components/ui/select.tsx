@@ -17,7 +17,7 @@ const SelectTrigger = React.forwardRef<
   <SelectPrimitive.Trigger
     ref={ref}
     className={cn(
-      "flex h-11 sm:h-10 w-full items-center justify-between rounded-lg border border-[#DCE5E9] bg-white/95 px-3 py-2 text-sm text-[#0B1723] ring-offset-[#F4F8FA] shadow-[inset_0_1px_2px_rgba(11,23,35,0.04)] transition-[background-color,border-color,box-shadow] duration-150 hover:border-[#B8C7CD] data-[placeholder]:text-[#526474] focus:outline-none focus:ring-2 focus-visible:ring-[#0B253B] focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1",
+      "flex h-11 sm:h-10 w-full items-center justify-between rounded-lg border border-[#DCE5E9] bg-white/95 px-3 py-2 text-sm text-[#1E293B] ring-offset-[#F4F8FA] shadow-[inset_0_1px_2px_rgba(11,23,35,0.04)] transition-[background-color,border-color,box-shadow] duration-150 hover:border-[#B8C7CD] data-[placeholder]:text-[#475569] focus:outline-none focus:ring-2 focus-visible:ring-[#0B253B] focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1",
       className
     )}
     {...props}
@@ -73,7 +73,7 @@ const SelectContent = React.forwardRef<
     <SelectPrimitive.Content
       ref={ref}
       className={cn(
-        "glass-float relative z-50 max-h-[--radix-select-content-available-height] min-w-[8rem] overflow-y-auto overflow-x-hidden rounded-xl text-[#0B1723] data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 origin-[--radix-select-content-transform-origin]",
+        "glass-float relative z-50 max-h-[--radix-select-content-available-height] min-w-[8rem] overflow-y-auto overflow-x-hidden rounded-xl text-[#1E293B] data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 origin-[--radix-select-content-transform-origin]",
         position === "popper" &&
           "data-[side=bottom]:translate-y-1 data-[side=left]:-translate-x-1 data-[side=right]:translate-x-1 data-[side=top]:-translate-y-1",
         className
@@ -116,7 +116,7 @@ const SelectItem = React.forwardRef<
   <SelectPrimitive.Item
     ref={ref}
     className={cn(
-      "relative flex w-full cursor-pointer select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm text-[#0B1723] outline-none transition-colors duration-100 focus:bg-[#EEF6FB] focus:text-[#006EB3] data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+      "relative flex w-full cursor-pointer select-none items-center rounded-sm py-1.5 pl-8 pr-2 text-sm text-[#1E293B] outline-none transition-colors duration-100 focus:bg-[#EEF6FB] focus:text-[#0284C7] data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
       className
     )}
     {...props}
@@ -138,7 +138,7 @@ const SelectSeparator = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <SelectPrimitive.Separator
     ref={ref}
-    className={cn("-mx-1 my-1 h-px bg-[#E1E8EB]", className)}
+    className={cn("-mx-1 my-1 h-px bg-[#DCE7EC]", className)}
     {...props}
   />
 ))

@@ -12,45 +12,45 @@ const config: Config = {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"Fira Sans"', 'system-ui', 'sans-serif'],
-        heading: ['"Fira Code"', 'monospace'],
-        mono: ['"Fira Code"', 'monospace'],
+        sans: ['"Inter"', 'system-ui', 'sans-serif'],
+        heading: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'monospace'],
       },
       colors: {
-        // Swiss Neutral + Neat Azure System (90-95% Neutral, 1 Accent)
+        // Soft Slate + Sky Azure + Glassy UI System
         background: '#F8FAFA',
-        foreground: '#0B1723',
+        foreground: '#1E293B',
         card: {
           DEFAULT: '#FFFFFF',
-          foreground: '#0B1723',
+          foreground: '#1E293B',
         },
         popover: {
           DEFAULT: '#FFFFFF',
-          foreground: '#0B1723',
+          foreground: '#1E293B',
         },
         primary: {
-          DEFAULT: '#006EB3',
+          DEFAULT: '#0284C7',
           foreground: '#FFFFFF',
         },
         secondary: {
-          DEFAULT: '#F1F5F6',
-          foreground: '#0B1723',
+          DEFAULT: '#F1F5F9',
+          foreground: '#1E293B',
         },
         muted: {
-          DEFAULT: '#F1F5F6',
-          foreground: '#526474',
+          DEFAULT: '#F1F5F9',
+          foreground: '#475569',
         },
         accent: {
-          DEFAULT: '#EEF6FB',
-          foreground: '#006EB3',
+          DEFAULT: '#E0F2FE',
+          foreground: '#0284C7',
         },
         destructive: {
           DEFAULT: '#DC2626',
           foreground: '#FFFFFF',
         },
-        border: '#E1E8EB',
-        input: '#E1E8EB',
-        ring: '#0B253B',
+        border: '#E2E8F0',
+        input: '#E2E8F0',
+        ring: '#0284C7',
 
         // Neat Shader Reference Tokens (khusus NeatBackground WebGL)
         neat: {

@@ -116,10 +116,10 @@ export const ReportPage: React.FC = () => {
       {/* Header Halaman (Output 5) */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="font-heading text-xl sm:text-2xl font-bold tracking-tight text-[#0B1723]">
+          <h1 className="font-heading text-xl sm:text-2xl font-bold tracking-tight text-[#1E293B]">
             Laporan Transaksi Periode (Output 5)
           </h1>
-          <p className="text-xs text-[#526474] mt-0.5">
+          <p className="text-xs text-[#475569] mt-0.5">
             Rekapitulasi pendapatan dan rincian transaksi laundry berdasarkan rentang tanggal
           </p>
         </div>
@@ -137,10 +137,10 @@ export const ReportPage: React.FC = () => {
       {/* Filter Periode Tanggal */}
       <form
         onSubmit={handleFilterSubmit}
-        className="bg-white border border-[#E1E8EB] p-4 rounded-xl flex flex-wrap items-end gap-3 shadow-[0_1px_2px_rgba(11,23,35,0.03)]"
+        className="bg-white border border-[#DCE7EC] p-4 rounded-xl flex flex-wrap items-end gap-3 shadow-[0_1px_2px_rgba(11,23,35,0.03)]"
       >
         <div className="space-y-1">
-          <Label htmlFor="start-date" className="text-xs font-medium text-[#526474]">
+          <Label htmlFor="start-date" className="text-xs font-medium text-[#475569]">
             Tanggal Awal
           </Label>
           <Input
@@ -152,7 +152,7 @@ export const ReportPage: React.FC = () => {
           />
         </div>
         <div className="space-y-1">
-          <Label htmlFor="end-date" className="text-xs font-medium text-[#526474]">
+          <Label htmlFor="end-date" className="text-xs font-medium text-[#475569]">
             Tanggal Akhir
           </Label>
           <Input
@@ -178,12 +178,12 @@ export const ReportPage: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <Card className="hover-lift">
             <CardContent className="p-5 flex items-center gap-4">
-              <div className="size-11 rounded-lg bg-white/75 border border-white/90 shadow-[0_1px_3px_rgba(11,23,35,0.06)] flex items-center justify-center text-[#006EB3]">
+              <div className="size-11 rounded-lg bg-white/75 border border-white/90 shadow-[0_1px_3px_rgba(11,23,35,0.06)] flex items-center justify-center text-[#0284C7]">
                 <BarChart3 className="size-5 stroke-[1.75]" aria-hidden="true" />
               </div>
               <div>
-                <p className="text-xs text-[#526474] font-medium">Total Pesanan Masuk</p>
-                <p className="font-mono text-2xl font-bold text-[#0B1723] tabular-nums">
+                <p className="text-xs text-[#475569] font-medium">Total Pesanan Masuk</p>
+                <p className="font-mono text-2xl font-bold text-[#1E293B] tabular-nums">
                   {report.summary.total_pesanan}
                 </p>
               </div>
@@ -192,12 +192,12 @@ export const ReportPage: React.FC = () => {
 
           <Card className="hover-lift">
             <CardContent className="p-5 flex items-center gap-4">
-              <div className="size-11 rounded-lg bg-white/75 border border-white/90 shadow-[0_1px_3px_rgba(11,23,35,0.06)] flex items-center justify-center text-[#006EB3]">
+              <div className="size-11 rounded-lg bg-white/75 border border-white/90 shadow-[0_1px_3px_rgba(11,23,35,0.06)] flex items-center justify-center text-[#0284C7]">
                 <CheckCircle2 className="size-5 stroke-[1.75]" aria-hidden="true" />
               </div>
               <div>
-                <p className="text-xs text-[#526474] font-medium">Transaksi Lunas</p>
-                <p className="font-mono text-2xl font-bold text-[#0B1723] tabular-nums">
+                <p className="text-xs text-[#475569] font-medium">Transaksi Lunas</p>
+                <p className="font-mono text-2xl font-bold text-[#1E293B] tabular-nums">
                   {report.summary.total_lunas}
                 </p>
               </div>
@@ -206,12 +206,12 @@ export const ReportPage: React.FC = () => {
 
           <Card className="hover-lift">
             <CardContent className="p-5 flex items-center gap-4">
-              <div className="size-11 rounded-lg bg-[#EEF6FB]/85 border border-[#C2DDF0] shadow-[0_1px_3px_rgba(0,110,179,0.1)] flex items-center justify-center text-[#006EB3]">
+              <div className="size-11 rounded-lg bg-[#EEF6FB]/85 border border-[#C2DDF0] shadow-[0_1px_3px_rgba(0,110,179,0.1)] flex items-center justify-center text-[#0284C7]">
                 <Calendar className="size-5 stroke-[1.75]" aria-hidden="true" />
               </div>
               <div>
-                <p className="text-xs text-[#526474] font-medium">Total Pendapatan (Lunas)</p>
-                <p className="font-mono text-2xl font-bold text-[#006EB3] tabular-nums">
+                <p className="text-xs text-[#475569] font-medium">Total Pendapatan (Lunas)</p>
+                <p className="font-mono text-2xl font-bold text-[#0284C7] tabular-nums">
                   {formatRupiah(report.summary.total_pendapatan)}
                 </p>
               </div>
@@ -221,36 +221,36 @@ export const ReportPage: React.FC = () => {
       )}
 
       {/* Semantic Tabel Rincian Transaksi Periode (Solid Crisp Surface) */}
-      <div className="bg-white border border-[#E1E8EB] rounded-xl overflow-hidden shadow-[0_1px_2px_rgba(11,23,35,0.03)]">
+      <div className="glass-card rounded-2xl overflow-hidden shadow-[0_1px_2px_rgba(11,23,35,0.03)]">
         <div className="overflow-x-auto">
           <Table>
-            <TableHeader className="bg-[#F8FAFA]">
-              <TableRow className="border-b border-[#E1E8EB] text-xs hover:bg-transparent">
-                <TableHead className="py-3 px-4 font-semibold text-[#526474]">ID Tiket</TableHead>
-                <TableHead className="py-3 px-4 font-semibold text-[#526474]">Tanggal Masuk</TableHead>
-                <TableHead className="py-3 px-4 font-semibold text-[#526474]">Pelanggan</TableHead>
-                <TableHead className="py-3 px-4 font-semibold text-[#526474] text-right">
+            <TableHeader className="bg-white/40">
+              <TableRow className="border-b border-[#DCE7EC] text-xs hover:bg-transparent">
+                <TableHead className="py-3 px-4 font-semibold text-[#475569]">ID Tiket</TableHead>
+                <TableHead className="py-3 px-4 font-semibold text-[#475569]">Tanggal Masuk</TableHead>
+                <TableHead className="py-3 px-4 font-semibold text-[#475569]">Pelanggan</TableHead>
+                <TableHead className="py-3 px-4 font-semibold text-[#475569] text-right">
                   Total Tagihan
                 </TableHead>
-                <TableHead className="py-3 px-4 font-semibold text-[#526474] text-center">
+                <TableHead className="py-3 px-4 font-semibold text-[#475569] text-center">
                   Status Cucian
                 </TableHead>
-                <TableHead className="py-3 px-4 font-semibold text-[#526474] text-center">
+                <TableHead className="py-3 px-4 font-semibold text-[#475569] text-center">
                   Status Bayar
                 </TableHead>
-                <TableHead className="py-3 px-4 font-semibold text-[#526474] text-center">Metode</TableHead>
+                <TableHead className="py-3 px-4 font-semibold text-[#475569] text-center">Metode</TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
               {loading ? (
                 <TableRow>
-                  <TableCell colSpan={7} className="h-32 text-center text-xs text-[#526474]">
+                  <TableCell colSpan={7} className="h-32 text-center text-xs text-[#475569]">
                     Memuat laporan...
                   </TableCell>
                 </TableRow>
               ) : !report || report.rows.length === 0 ? (
                 <TableRow>
-                  <TableCell colSpan={7} className="h-32 text-center text-xs text-[#526474]">
+                  <TableCell colSpan={7} className="h-32 text-center text-xs text-[#475569]">
                     Tidak ada transaksi pada rentang tanggal ini.
                   </TableCell>
                 </TableRow>
@@ -258,18 +258,18 @@ export const ReportPage: React.FC = () => {
                 report.rows.map((r) => (
                   <TableRow
                     key={r.id_psn}
-                    className="hover:bg-[#F8FAFA] border-b border-[#E1E8EB] last:border-b-0"
+                    className="hover:bg-white/40 border-b border-[#DCE7EC] last:border-b-0"
                   >
-                    <TableCell className="font-mono text-xs font-semibold text-[#006EB3] py-3 px-4 tabular-nums whitespace-nowrap">
+                    <TableCell className="font-mono text-xs font-semibold text-[#0284C7] py-3 px-4 tabular-nums whitespace-nowrap">
                       {r.id_psn}
                     </TableCell>
-                    <TableCell className="font-mono text-xs text-[#2E3E4E] tabular-nums py-3 px-4 whitespace-nowrap">
+                    <TableCell className="font-mono text-xs text-[#334155] tabular-nums py-3 px-4 whitespace-nowrap">
                       {formatDateTime(r.tgl_msk)}
                     </TableCell>
-                    <TableCell className="text-xs font-semibold text-[#0B1723] py-3 px-4">
+                    <TableCell className="text-xs font-semibold text-[#1E293B] py-3 px-4">
                       {r.nm_plgn}
                     </TableCell>
-                    <TableCell className="font-mono text-xs font-bold text-[#0B1723] text-right tabular-nums py-3 px-4 whitespace-nowrap">
+                    <TableCell className="font-mono text-xs font-bold text-[#1E293B] text-right tabular-nums py-3 px-4 whitespace-nowrap">
                       {formatRupiah(r.tot_hrg)}
                     </TableCell>
                     <TableCell className="text-center py-3 px-4">
@@ -278,7 +278,7 @@ export const ReportPage: React.FC = () => {
                     <TableCell className="text-center py-3 px-4">
                       <StatusBadge status={r.sts_byr} size="sm" />
                     </TableCell>
-                    <TableCell className="text-center text-xs text-[#526474] py-3 px-4">
+                    <TableCell className="text-center text-xs text-[#475569] py-3 px-4">
                       {r.met_byr || '-'}
                     </TableCell>
                   </TableRow>

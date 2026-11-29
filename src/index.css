@@ -6,9 +6,9 @@
 :root {
   /* Color Tokens (Glassy UI + Neat & Swiss Precision) */
   --surface-paper: #f8fbfc;
-  --ink-print: #0b1723;
-  --border-fallback: #cbd5d9;
-  --azure-cta: #006eb3;
+  --ink-print: #1e293b;
+  --border-fallback: #cbd5e1;
+  --azure-cta: #0284c7;
   --danger-cta: #dc2626;
 
   /* Emil Kowalski & Glassy UI Easing Tokens */
@@ -17,10 +17,10 @@
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   --ease-glassy-out: cubic-bezier(0.22, 0.8, 0.3, 1);
 
-  /* Glassy UI Optical Light Material Tokens */
-  --glassy-frost: 16px;
-  --glassy-float-frost: 22px;
-  --glassy-saturate: 1.65;
+  /* Glassy UI Optical Light Material Tokens (Frosted Spatial Glass) */
+  --glassy-frost: 22px;
+  --glassy-float-frost: 26px;
+  --glassy-saturate: 1.8;
 }
 
 @layer base {
@@ -107,23 +107,34 @@
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-/* Unified Ambient Mesh Ground (pairs Neat Aqua/Linen light with Glassy UI accent cards) */
+/* Apple-Style Mesh Gradient Ground (rich soft gradient so Frosted Glass blur pops) */
 .ambient-workspace {
-  background-color: #f4f8fa;
+  background-color: #f0f6fa;
   background-image:
-    radial-gradient(65% 55% at 10% 6%, rgba(213, 236, 235, 0.58), transparent 68%),
-    radial-gradient(55% 48% at 92% 14%, rgba(0, 162, 255, 0.07), transparent 65%),
-    radial-gradient(60% 50% at 86% 90%, rgba(239, 226, 206, 0.48), transparent 68%);
+    radial-gradient(62% 54% at 12% 8%, rgba(56, 189, 248, 0.24), transparent 65%),
+    radial-gradient(54% 48% at 88% 12%, rgba(167, 243, 208, 0.30), transparent 62%),
+    radial-gradient(58% 52% at 82% 86%, rgba(129, 140, 248, 0.16), transparent 65%),
+    radial-gradient(52% 46% at 18% 88%, rgba(253, 230, 138, 0.18), transparent 64%);
 }
 
-/* Glassy UI Optical Surfaces (used selectively on hero, auth, and summary cards) */
+/* Frosted Spatial Glass Surfaces */
+.glass-nav {
+  background-color: rgba(255, 255, 255, 0.64);
+  backdrop-filter: blur(20px) saturate(180%);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 8px 24px -10px rgba(15, 23, 42, 0.08);
+}
+
 .glass-card {
   position: relative;
   isolation: isolate;
-  background-color: rgba(255, 255, 255, 0.78);
+  background-color: rgba(255, 255, 255, 0.58);
   backdrop-filter: blur(var(--glassy-frost)) saturate(var(--glassy-saturate));
   -webkit-backdrop-filter: blur(var(--glassy-frost)) saturate(var(--glassy-saturate));
-  border: 1px solid rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.82);
 }
 
 .glass-card::before,
@@ -164,7 +175,7 @@
 
 /* Glassy UI Tactile Button Materials (smooth background-color transition, static specular sheen) */
 .glass-btn-primary {
-  background-color: #006eb3;
+  background-color: #0284C7;
   background-image: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.22), transparent 64%);
   box-shadow:
     inset 0 1.5px 0 rgba(255, 255, 255, 0.42),
@@ -174,7 +185,7 @@
 }
 
 .glass-btn-primary:hover:not(:disabled) {
-  background-color: #00588f;
+  background-color: #0369A1;
   box-shadow:
     inset 0 1.5px 0 rgba(255, 255, 255, 0.48),
     inset 0 -1.5px 0 rgba(0, 35, 65, 0.28),
@@ -192,7 +203,7 @@
 }
 
 .glass-btn-soft:hover:not(:disabled) {
-  background-color: #f1f5f6;
+  background-color: #EEF5F7;
   box-shadow:
     inset 1.5px 1.5px 0 rgba(255, 255, 255, 1),
     inset 0 0 0 1px rgba(11, 23, 35, 0.15),

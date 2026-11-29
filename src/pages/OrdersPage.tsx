@@ -107,10 +107,10 @@ export const OrdersPage: React.FC = () => {
       {/* Header Halaman */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
         <div>
-          <h1 className="font-heading text-xl sm:text-2xl font-bold tracking-tight text-[#0B1723]">
+          <h1 className="font-heading text-xl sm:text-2xl font-bold tracking-tight text-[#1E293B]">
             Daftar Pesanan Laundry
           </h1>
-          <p className="text-xs text-[#526474] mt-0.5">
+          <p className="text-xs text-[#475569] mt-0.5">
             Pantau dan kelola seluruh antrean pengerjaan cucian pelanggan
           </p>
         </div>
@@ -129,12 +129,12 @@ export const OrdersPage: React.FC = () => {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
         <Card className="kpi-card hover-lift h-full">
           <CardContent className="p-4 flex items-center gap-3.5 h-full">
-            <div className="size-10 rounded-lg bg-white/75 border border-white/90 shadow-[0_1px_3px_rgba(11,23,35,0.06)] flex items-center justify-center text-[#526474] shrink-0">
+            <div className="size-10 rounded-lg bg-white/75 border border-white/90 shadow-[0_1px_3px_rgba(11,23,35,0.06)] flex items-center justify-center text-[#475569] shrink-0">
               <Clock className="size-5 stroke-[1.75]" aria-hidden="true" />
             </div>
             <div className="min-w-0">
-              <p className="text-xs text-[#526474] font-medium truncate">Antrean</p>
-              <p className="font-mono text-2xl font-bold text-[#0B1723] tabular-nums">
+              <p className="text-xs text-[#475569] font-medium truncate">Antrean</p>
+              <p className="font-mono text-2xl font-bold text-[#1E293B] tabular-nums">
                 {countAntrean}
               </p>
             </div>
@@ -143,12 +143,12 @@ export const OrdersPage: React.FC = () => {
 
         <Card className="kpi-card hover-lift h-full">
           <CardContent className="p-4 flex items-center gap-3.5 h-full">
-            <div className="size-10 rounded-lg bg-white/75 border border-white/90 shadow-[0_1px_3px_rgba(11,23,35,0.06)] flex items-center justify-center text-[#006EB3] shrink-0">
+            <div className="size-10 rounded-lg bg-white/75 border border-white/90 shadow-[0_1px_3px_rgba(11,23,35,0.06)] flex items-center justify-center text-[#0284C7] shrink-0">
               <Droplets className="size-5 stroke-[1.75]" aria-hidden="true" />
             </div>
             <div className="min-w-0">
-              <p className="text-xs text-[#526474] font-medium truncate">Sedang Dicuci</p>
-              <p className="font-mono text-2xl font-bold text-[#0B1723] tabular-nums">
+              <p className="text-xs text-[#475569] font-medium truncate">Sedang Dicuci</p>
+              <p className="font-mono text-2xl font-bold text-[#1E293B] tabular-nums">
                 {countDicuci}
               </p>
             </div>
@@ -157,12 +157,12 @@ export const OrdersPage: React.FC = () => {
 
         <Card className="kpi-card hover-lift h-full">
           <CardContent className="p-4 flex items-center gap-3.5 h-full">
-            <div className="size-10 rounded-lg bg-white/75 border border-white/90 shadow-[0_1px_3px_rgba(11,23,35,0.06)] flex items-center justify-center text-[#006EB3] shrink-0">
+            <div className="size-10 rounded-lg bg-white/75 border border-white/90 shadow-[0_1px_3px_rgba(11,23,35,0.06)] flex items-center justify-center text-[#0284C7] shrink-0">
               <Flame className="size-5 stroke-[1.75]" aria-hidden="true" />
             </div>
             <div className="min-w-0">
-              <p className="text-xs text-[#526474] font-medium truncate">Sedang Disetrika</p>
-              <p className="font-mono text-2xl font-bold text-[#0B1723] tabular-nums">
+              <p className="text-xs text-[#475569] font-medium truncate">Sedang Disetrika</p>
+              <p className="font-mono text-2xl font-bold text-[#1E293B] tabular-nums">
                 {countDisetrika}
               </p>
             </div>
@@ -171,12 +171,12 @@ export const OrdersPage: React.FC = () => {
 
         <Card className="kpi-card hover-lift h-full">
           <CardContent className="p-4 flex items-center gap-3.5 h-full">
-            <div className="size-10 rounded-lg bg-[#EEF6FB]/85 border border-[#C2DDF0] shadow-[0_1px_3px_rgba(0,110,179,0.1)] flex items-center justify-center text-[#006EB3] shrink-0">
+            <div className="size-10 rounded-lg bg-[#EEF6FB]/85 border border-[#C2DDF0] shadow-[0_1px_3px_rgba(0,110,179,0.1)] flex items-center justify-center text-[#0284C7] shrink-0">
               <PackageCheck className="size-5 stroke-[1.75]" aria-hidden="true" />
             </div>
             <div className="min-w-0">
-              <p className="text-xs text-[#526474] font-medium truncate">Siap Diambil</p>
-              <p className="font-mono text-2xl font-bold text-[#006EB3] tabular-nums">
+              <p className="text-xs text-[#475569] font-medium truncate">Siap Diambil</p>
+              <p className="font-mono text-2xl font-bold text-[#0284C7] tabular-nums">
                 {countSiap}
               </p>
             </div>
@@ -206,7 +206,7 @@ export const OrdersPage: React.FC = () => {
               Cari nomor tiket, nama pelanggan, atau nomor HP
             </Label>
             <Search
-              className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-[#526474] z-10"
+              className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-[#475569] z-10"
               aria-hidden="true"
             />
             <Input
@@ -231,24 +231,24 @@ export const OrdersPage: React.FC = () => {
       </div>
 
       {/* Semantic Tabel Pesanan (Solid Crisp Surface untuk Keterbacaan & Scroll Lancar) */}
-      <div className="bg-white border border-[#E1E8EB] rounded-xl overflow-hidden shadow-[0_1px_2px_rgba(11,23,35,0.03)]">
+      <div className="glass-card rounded-2xl overflow-hidden shadow-[0_1px_2px_rgba(11,23,35,0.03)]">
         <div className="overflow-x-auto">
           <Table>
-            <TableHeader className="bg-[#F8FAFA]">
-              <TableRow className="border-b border-[#E1E8EB] text-xs hover:bg-transparent">
-                <TableHead className="py-3 px-4 font-semibold text-[#526474]">ID Tiket</TableHead>
-                <TableHead className="py-3 px-4 font-semibold text-[#526474]">Pelanggan</TableHead>
-                <TableHead className="py-3 px-4 font-semibold text-[#526474]">Tgl Masuk</TableHead>
-                <TableHead className="py-3 px-4 font-semibold text-[#526474] text-right">
+            <TableHeader className="bg-white/40">
+              <TableRow className="border-b border-[#DCE7EC] text-xs hover:bg-transparent">
+                <TableHead className="py-3 px-4 font-semibold text-[#475569]">ID Tiket</TableHead>
+                <TableHead className="py-3 px-4 font-semibold text-[#475569]">Pelanggan</TableHead>
+                <TableHead className="py-3 px-4 font-semibold text-[#475569]">Tgl Masuk</TableHead>
+                <TableHead className="py-3 px-4 font-semibold text-[#475569] text-right">
                   Total Tagihan
                 </TableHead>
-                <TableHead className="py-3 px-4 font-semibold text-[#526474] text-center">
+                <TableHead className="py-3 px-4 font-semibold text-[#475569] text-center">
                   Status Cucian
                 </TableHead>
-                <TableHead className="py-3 px-4 font-semibold text-[#526474] text-center">
+                <TableHead className="py-3 px-4 font-semibold text-[#475569] text-center">
                   Pembayaran
                 </TableHead>
-                <TableHead className="py-3 px-4 font-semibold text-[#526474] text-right">
+                <TableHead className="py-3 px-4 font-semibold text-[#475569] text-right">
                   Aksi
                 </TableHead>
               </TableRow>
@@ -256,13 +256,13 @@ export const OrdersPage: React.FC = () => {
             <TableBody>
               {loading ? (
                 <TableRow>
-                  <TableCell colSpan={7} className="h-32 text-center text-xs text-[#526474]">
+                  <TableCell colSpan={7} className="h-32 text-center text-xs text-[#475569]">
                     Memuat data pesanan...
                   </TableCell>
                 </TableRow>
               ) : orders.length === 0 ? (
                 <TableRow>
-                  <TableCell colSpan={7} className="h-32 text-center text-xs text-[#526474]">
+                  <TableCell colSpan={7} className="h-32 text-center text-xs text-[#475569]">
                     Tidak ada data pesanan pada filter ini.
                   </TableCell>
                 </TableRow>
@@ -270,20 +270,20 @@ export const OrdersPage: React.FC = () => {
                 orders.map((o) => (
                   <TableRow
                     key={o.id_psn}
-                    className="hover:bg-[#F8FAFA] cursor-pointer transition-colors border-b border-[#E1E8EB] last:border-b-0"
+                    className="hover:bg-white/40 cursor-pointer transition-colors border-b border-[#DCE7EC] last:border-b-0"
                     onClick={() => navigate(`/pesanan/${o.id_psn}`)}
                   >
-                    <TableCell className="font-mono font-semibold text-xs text-[#006EB3] py-3 px-4 tabular-nums whitespace-nowrap">
+                    <TableCell className="font-mono font-semibold text-xs text-[#0284C7] py-3 px-4 tabular-nums whitespace-nowrap">
                       {o.id_psn}
                     </TableCell>
                     <TableCell className="py-3 px-4">
-                      <p className="font-semibold text-xs text-[#0B1723]">{o.nm_plgn}</p>
-                      <p className="font-mono text-xs text-[#526474] tabular-nums">{o.no_hp}</p>
+                      <p className="font-semibold text-xs text-[#1E293B]">{o.nm_plgn}</p>
+                      <p className="font-mono text-xs text-[#475569] tabular-nums">{o.no_hp}</p>
                     </TableCell>
-                    <TableCell className="font-mono text-xs text-[#2E3E4E] tabular-nums py-3 px-4 whitespace-nowrap">
+                    <TableCell className="font-mono text-xs text-[#334155] tabular-nums py-3 px-4 whitespace-nowrap">
                       {formatDateTime(o.tgl_msk)}
                     </TableCell>
-                    <TableCell className="font-mono text-xs font-bold text-[#0B1723] text-right tabular-nums py-3 px-4 whitespace-nowrap">
+                    <TableCell className="font-mono text-xs font-bold text-[#1E293B] text-right tabular-nums py-3 px-4 whitespace-nowrap">
                       {formatRupiah(o.tot_hrg)}
                     </TableCell>
                     <TableCell className="text-center py-3 px-4">
@@ -300,7 +300,7 @@ export const OrdersPage: React.FC = () => {
                           e.stopPropagation();
                           navigate(`/pesanan/${o.id_psn}`);
                         }}
-                        className="text-[#006EB3] hover:text-[#0B1723] h-8 px-2.5 text-xs gap-1.5 font-medium"
+                        className="text-[#0284C7] hover:text-[#1E293B] h-8 px-2.5 text-xs gap-1.5 font-medium"
                       >
                         <Eye className="size-3.5" aria-hidden="true" />
                         Detail

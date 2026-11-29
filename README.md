@@ -4,7 +4,7 @@
   <h1>Sistem Pengelolaan Laundry (Qwash)</h1>
   <p>
     <strong>Realisasi Rancangan ERD Mata Kuliah Sistem Basis Data 1 (SBD 1) — Kelas 3IA01</strong><br />
-    Aplikasi Web Operasional Laundry Full-Stack dengan Arsitektur Relasional Turso (libSQL), Drizzle ORM, Hono API, React + Tailwind CSS (Glassy UI + @firecms/neat + Swiss Precision), dan PWA.
+    Aplikasi Web Operasional Laundry Full-Stack dengan Arsitektur Relasional Turso (libSQL), Drizzle ORM, Hono API, React + Tailwind CSS (Apple-Style Glassmorphism), dan PWA.
   </p>
 
   <p>
@@ -157,7 +157,7 @@ flowchart LR
 
 ## Arsitektur & Keamanan
 
-- **Visual Theme (Glassy UI + `@firecms/neat` + Swiss Precision v2.3.1):** Diselaraskan dengan latar WebGL **`@firecms/neat`** (Opsi A pada `LandingPage` & `LoginPage`), menggunakan kanvas `#F4F8FA`, Deep Oceanic Navy `#0B253B`, CTA Neat Azure `#006EB3`, hairline `#E1E8EB`, material **Liquid Glass** (`rgba(255, 255, 255, 0.72)` + specular bevel rim + WAAPI pointer bloom) secara selektif pada kartu hero/login/KPI & floating overlay, permukaan solid bersih untuk navigasi dan tabel data padat, serta pasangan tipografi **`Fira Code`** (judul, ID tiket, nominal `tabular-nums`) dan **`Fira Sans`**.
+- **Visual Theme (Apple-Style Glassmorphism v3.0):** Mengusung latar *Apple-style mesh gradient* (`.ambient-workspace` dengan paduan *sky blue*, *aqua mint*, *soft indigo*, dan *warm pearl*), kartu & navigasi *frosted glass* (`backdrop-filter: blur(22px) saturate(180%)`), palet teks **Soft Slate** (`#1E293B` / `#475569`) + aksen **Sky Azure** (`#0284C7`), serta pasangan tipografi **`Plus Jakarta Sans`** (judul & nominal `tabular-nums`), **`Inter`** (UI & form), dan **`JetBrains Mono`** (ID tiket).
 - **Server-Side Pricing & Atomic Batch:** Seluruh kalkulasi harga `hrg_trans`, `tot_hrg`, dan estimasi `est_sls` dihitung di backend Hono menggunakan `db.batch([...], 'write')`.
 - **Stateless Auth & Security Hardening:** Autentikasi JWT via `HttpOnly` cookie, *constant-time password check* menggunakan `bcryptjs`, proteksi *brute-force rate limiting*, dan pemblokiran eksposur kolom `PTGS.passwd` di seluruh endpoint.
 - **Progressive Web App (PWA):** Dilengkapi `public/sw.js` (strategi *Network-Only* untuk `/api/*`) dan banner instalasi otomatis ketika dibuka melalui browser HP Android maupun iOS Safari.

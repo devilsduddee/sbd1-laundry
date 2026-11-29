@@ -43,10 +43,10 @@ export class ErrorBoundary extends Component<Props, State> {
             </div>
 
             <div className="space-y-2">
-              <h1 className="font-heading text-lg font-bold text-[#0B1723]">
+              <h1 className="font-heading text-lg font-bold text-[#1E293B]">
                 Terjadi Kendala pada Tampilan
               </h1>
-              <p className="text-xs text-[#526474] leading-relaxed">
+              <p className="text-xs text-[#475569] leading-relaxed">
                 Aplikasi mengalami kendala saat memuat komponen ini. Anda dapat memuat ulang halaman atau kembali ke beranda.
               </p>
             </div>

@@ -60,13 +60,13 @@ export const OrderStepper: React.FC<OrderStepperProps> = ({
       className={cn('w-full py-4 px-2 relative select-none print:hidden', className)}
     >
       {/* Background Track Line */}
-      <div className="absolute top-[34px] left-[36px] right-[36px] h-[2px] bg-[#E1E8EB] -translate-y-1/2 z-0" />
+      <div className="absolute top-[34px] left-[36px] right-[36px] h-[2px] bg-[#DCE7EC] -translate-y-1/2 z-0" />
 
-      {/* Active Progress Bar (Ocean Blue #006EB3) */}
+      {/* Active Progress Bar (Ocean Blue #0284C7) */}
       <div
         ref={progressBarRef}
         style={{ width: `${progressPercent}%` }}
-        className="absolute top-[34px] left-[36px] h-[2px] bg-[#006EB3] -translate-y-1/2 z-0 origin-left transition-none"
+        className="absolute top-[34px] left-[36px] h-[2px] bg-[#0284C7] -translate-y-1/2 z-0 origin-left transition-none"
       />
 
       {/* Stepper Nodes */}
@@ -84,12 +84,12 @@ export const OrderStepper: React.FC<OrderStepperProps> = ({
               <div
                 className={cn(
                   'size-9 rounded-md flex items-center justify-center border transition-colors duration-200',
-                  isDone && 'bg-[#006EB3] border-[#006EB3] text-white',
+                  isDone && 'bg-[#0284C7] border-[#0284C7] text-white',
                   isCurrent &&
-                    'bg-white border-2 border-[#006EB3] text-[#0B1723] ring-4 ring-[#EEF6FB] font-semibold',
+                    'bg-white border-2 border-[#0284C7] text-[#1E293B] ring-4 ring-[#EEF6FB] font-semibold',
                   !isDone &&
                     !isCurrent &&
-                    'bg-white border-[#E1E8EB] text-[#526474]'
+                    'bg-white border-[#DCE7EC] text-[#475569]'
                 )}
               >
                 {isDone ? (
@@ -101,9 +101,9 @@ export const OrderStepper: React.FC<OrderStepperProps> = ({
               <span
                 className={cn(
                   'mt-2 text-xs text-center font-sans transition-colors duration-200',
-                  isCurrent && 'text-[#0B1723] font-semibold',
-                  isDone && 'text-[#006EB3] font-medium',
-                  !isDone && !isCurrent && 'text-[#526474]'
+                  isCurrent && 'text-[#1E293B] font-semibold',
+                  isDone && 'text-[#0284C7] font-medium',
+                  !isDone && !isCurrent && 'text-[#475569]'
                 )}
               >
                 {step.label}

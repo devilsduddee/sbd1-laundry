@@ -11,12 +11,12 @@ const buttonVariants = cva(
       variant: {
         default: "overflow-hidden glass-btn-primary text-white",
         destructive: "overflow-hidden glass-btn-destructive text-white",
-        outline: "overflow-hidden glass-btn-soft text-[#0B1723]",
-        secondary: "overflow-hidden glass-btn-tonal text-[#006EB3]",
+        outline: "overflow-hidden glass-btn-soft text-[#1E293B]",
+        secondary: "overflow-hidden glass-btn-tonal text-[#0284C7]",
         ghost:
-          "overflow-hidden text-[#2E3E4E] hover:bg-white/75 hover:text-[#0B1723] active:bg-white/90",
+          "overflow-hidden text-[#334155] hover:bg-white/75 hover:text-[#1E293B] active:bg-white/90",
         link:
-          "text-[#006EB3] underline-offset-4 hover:underline hover:text-[#00558A] [@media(hover:hover)_and_(pointer:fine)]:hover:translate-y-0 active:translate-y-0 active:scale-100",
+          "text-[#0284C7] underline-offset-4 hover:underline hover:text-[#00558A] [@media(hover:hover)_and_(pointer:fine)]:hover:translate-y-0 active:translate-y-0 active:scale-100",
       },
       size: {
         default: "h-11 sm:h-10 px-5 py-2 text-xs md:text-sm",

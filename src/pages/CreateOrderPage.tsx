@@ -145,10 +145,10 @@ export const CreateOrderPage: React.FC = () => {
           Kembali
         </Button>
         <div>
-          <h1 className="font-heading text-xl sm:text-2xl font-bold tracking-tight text-[#0B1723]">
+          <h1 className="font-heading text-xl sm:text-2xl font-bold tracking-tight text-[#1E293B]">
             Buat Tiket Pesanan Baru
           </h1>
-          <p className="text-xs text-[#526474]">
+          <p className="text-xs text-[#475569]">
             Catat data cucian masuk pelanggan dan rincian layanan
           </p>
         </div>
@@ -158,15 +158,15 @@ export const CreateOrderPage: React.FC = () => {
         {/* Kolom Kiri: Form Pelanggan & Layanan */}
         <div className="lg:col-span-2 space-y-5">
           <Card className="overflow-hidden">
-            <CardHeader className="pb-3 border-b border-[#0B1723]/[0.07] bg-white/40">
-              <CardTitle className="text-sm font-semibold text-[#0B1723] flex justify-between items-center">
+            <CardHeader className="pb-3 border-b border-[#1E293B]/[0.07] bg-white/40">
+              <CardTitle className="text-sm font-semibold text-[#1E293B] flex justify-between items-center">
                 <span>1. Data Pelanggan</span>
                 <Button
                   type="button"
                   variant="outline"
                   size="sm"
                   onClick={() => setModalPlgnOpen(true)}
-                  className="h-8 text-xs gap-1.5 text-[#006EB3] font-medium"
+                  className="h-8 text-xs gap-1.5 text-[#0284C7] font-medium"
                 >
                   <UserPlus className="size-3.5" aria-hidden="true" />
                   Pelanggan Baru
@@ -175,7 +175,7 @@ export const CreateOrderPage: React.FC = () => {
             </CardHeader>
             <CardContent className="pt-4 space-y-3">
               <div className="space-y-1.5">
-                <Label htmlFor="select-pelanggan" className="text-xs font-medium text-[#0B1723]">
+                <Label htmlFor="select-pelanggan" className="text-xs font-medium text-[#1E293B]">
                   Pilih Pelanggan Terdaftar
                 </Label>
                 <Select value={selectedPlgnId} onValueChange={setSelectedPlgnId}>
@@ -197,24 +197,24 @@ export const CreateOrderPage: React.FC = () => {
 
               {selectedPlgn && (
                 <div className="p-3 bg-white/55 rounded-lg border border-white/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] text-xs space-y-1">
-                  <p className="font-semibold text-[#0B1723]">{selectedPlgn.nm_plgn}</p>
-                  <p className="font-mono text-[#526474] tabular-nums">{selectedPlgn.no_hp}</p>
-                  <p className="text-[#526474]">{selectedPlgn.alamat}</p>
+                  <p className="font-semibold text-[#1E293B]">{selectedPlgn.nm_plgn}</p>
+                  <p className="font-mono text-[#475569] tabular-nums">{selectedPlgn.no_hp}</p>
+                  <p className="text-[#475569]">{selectedPlgn.alamat}</p>
                 </div>
               )}
             </CardContent>
           </Card>
 
           <Card className="overflow-hidden">
-            <CardHeader className="pb-3 border-b border-[#0B1723]/[0.07] bg-white/40">
-              <CardTitle className="text-sm font-semibold text-[#0B1723] flex justify-between items-center">
+            <CardHeader className="pb-3 border-b border-[#1E293B]/[0.07] bg-white/40">
+              <CardTitle className="text-sm font-semibold text-[#1E293B] flex justify-between items-center">
                 <span>2. Rincian Layanan & Berat Cucian</span>
                 <Button
                   type="button"
                   variant="outline"
                   size="sm"
                   onClick={handleAddItem}
-                  className="h-8 text-xs gap-1.5 text-[#006EB3] font-medium"
+                  className="h-8 text-xs gap-1.5 text-[#0284C7] font-medium"
                 >
                   <Plus className="size-3.5" aria-hidden="true" />
                   Tambah Layanan
@@ -232,7 +232,7 @@ export const CreateOrderPage: React.FC = () => {
                     className="flex flex-col sm:flex-row items-start sm:items-end gap-3 p-3 bg-white/55 rounded-lg border border-white/80 shadow-[inset_0_1px_0_rgba(255,255,255,0.85)]"
                   >
                     <div className="flex-1 w-full space-y-1">
-                      <Label htmlFor={`lyn-${idx}`} className="text-xs text-[#526474]">
+                      <Label htmlFor={`lyn-${idx}`} className="text-xs text-[#475569]">
                         Jenis Layanan
                       </Label>
                       <Select
@@ -256,7 +256,7 @@ export const CreateOrderPage: React.FC = () => {
                     </div>
 
                     <div className="w-28 space-y-1">
-                      <Label htmlFor={`brt-${idx}`} className="text-xs text-[#526474]">
+                      <Label htmlFor={`brt-${idx}`} className="text-xs text-[#475569]">
                         Berat (kg)
                       </Label>
                       <div className="relative">
@@ -272,15 +272,15 @@ export const CreateOrderPage: React.FC = () => {
                           }
                           className="font-mono text-xs h-9 pr-7 tabular-nums"
                         />
-                        <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-[#526474]">
+                        <span className="absolute right-2.5 top-1/2 -translate-y-1/2 text-xs text-[#475569]">
                           kg
                         </span>
                       </div>
                     </div>
 
                     <div className="w-28 text-right space-y-1">
-                      <span className="text-xs text-[#526474] block">Subtotal</span>
-                      <span className="font-mono text-xs font-bold text-[#0B1723] tabular-nums block h-9 leading-9">
+                      <span className="text-xs text-[#475569] block">Subtotal</span>
+                      <span className="font-mono text-xs font-bold text-[#1E293B] tabular-nums block h-9 leading-9">
                         {formatRupiah(subtotal)}
                       </span>
                     </div>
@@ -307,44 +307,44 @@ export const CreateOrderPage: React.FC = () => {
         {/* Kolom Kanan: Sticky Summary Card (Glassy UI) */}
         <div className="space-y-4 sticky top-6">
           <Card className="overflow-hidden">
-            <CardHeader className="bg-white/40 border-b border-[#0B1723]/[0.07] text-[#0B1723] p-4">
+            <CardHeader className="bg-white/40 border-b border-[#1E293B]/[0.07] text-[#1E293B] p-4">
               <CardTitle className="font-heading text-sm font-bold flex items-center gap-2">
-                <ShoppingBag className="size-4 text-[#006EB3]" aria-hidden="true" />
+                <ShoppingBag className="size-4 text-[#0284C7]" aria-hidden="true" />
                 Ringkasan Pesanan
               </CardTitle>
             </CardHeader>
             <CardContent className="p-4 space-y-4 text-xs">
-              <div className="space-y-2 pb-3 border-b border-[#E1E8EB]">
+              <div className="space-y-2 pb-3 border-b border-[#DCE7EC]">
                 <div className="flex justify-between">
-                  <span className="text-[#526474]">Pelanggan:</span>
-                  <span className="font-semibold text-[#0B1723]">
+                  <span className="text-[#475569]">Pelanggan:</span>
+                  <span className="font-semibold text-[#1E293B]">
                     {selectedPlgn ? selectedPlgn.nm_plgn : '-'}
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#526474]">Jumlah Item:</span>
-                  <span className="font-mono font-semibold text-[#0B1723] tabular-nums">
+                  <span className="text-[#475569]">Jumlah Item:</span>
+                  <span className="font-mono font-semibold text-[#1E293B] tabular-nums">
                     {items.length} Layanan
                   </span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#526474]">Estimasi Waktu:</span>
-                  <span className="font-mono font-semibold text-[#006EB3] tabular-nums">
+                  <span className="text-[#475569]">Estimasi Waktu:</span>
+                  <span className="font-mono font-semibold text-[#0284C7] tabular-nums">
                     {maxEstHari} Hari Kerja
                   </span>
                 </div>
               </div>
 
               <div className="flex justify-between items-baseline pt-1">
-                <span className="font-heading font-bold text-sm text-[#0B1723]">TOTAL BIAYA</span>
-                <span className="font-heading font-bold text-xl text-[#0B1723] tabular-nums">
+                <span className="font-heading font-bold text-sm text-[#1E293B]">TOTAL BIAYA</span>
+                <span className="font-heading font-bold text-xl text-[#1E293B] tabular-nums">
                   {formatRupiah(totalHarga)}
                 </span>
               </div>
 
-              <div className="p-3 bg-[#F8FAFA] border border-[#E1E8EB] rounded-md space-y-2.5">
+              <div className="p-3 bg-[#F8FAFA] border border-[#DCE7EC] rounded-md space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <Label htmlFor="bayar-toggle" className="text-xs font-semibold text-[#0B1723] cursor-pointer">
+                  <Label htmlFor="bayar-toggle" className="text-xs font-semibold text-[#1E293B] cursor-pointer">
                     Bayar Lunas Sekarang?
                   </Label>
                   <input
@@ -352,14 +352,14 @@ export const CreateOrderPage: React.FC = () => {
                     type="checkbox"
                     checked={bayarSekarang}
                     onChange={(e) => setBayarSekarang(e.target.checked)}
-                    className="size-4 rounded accent-[#006EB3] cursor-pointer"
+                    className="size-4 rounded accent-[#0284C7] cursor-pointer"
                   />
                 </div>
 
                 {bayarSekarang && (
-                  <div className="space-y-2 pt-2 border-t border-[#E1E8EB]">
+                  <div className="space-y-2 pt-2 border-t border-[#DCE7EC]">
                     <div className="space-y-1">
-                      <Label htmlFor="met-byr" className="text-xs text-[#526474]">
+                      <Label htmlFor="met-byr" className="text-xs text-[#475569]">
                         Metode Pembayaran
                       </Label>
                       <Select value={metByr} onValueChange={(v) => setMetByr(v as MetByr)}>
@@ -378,7 +378,7 @@ export const CreateOrderPage: React.FC = () => {
                     </div>
 
                     <div className="space-y-1">
-                      <Label htmlFor="jml-byr" className="text-xs text-[#526474]">
+                      <Label htmlFor="jml-byr" className="text-xs text-[#475569]">
                         Jumlah Uang Dibayar
                       </Label>
                       <Input
